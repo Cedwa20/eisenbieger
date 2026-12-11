@@ -1,7 +1,7 @@
-const CACHE='eisenbieger-v25';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const CACHE='eisenbieger-v28';
+const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./rehab-assets/beckenkippen.png','./rehab-assets/beckenkippen.gif','./rehab-assets/cat-cow.png','./rehab-assets/cat-cow.gif','./rehab-assets/bird-dog.png','./rehab-assets/bird-dog.gif','./rehab-assets/dead-bug.png','./rehab-assets/dead-bug.gif','./rehab-assets/glute-bridge.png','./rehab-assets/glute-bridge.gif'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('eisenbieger-v')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^eisenbieger-v/.test(x)&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
  const req=e.request;
  if(req.method!=='GET')return;
