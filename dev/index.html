@@ -450,16 +450,17 @@ async function startAnim(e){
  }catch(err){console.info('Animation nicht verfügbar',err)}
 }
 document.getElementById('modal').addEventListener('close',()=>{if(!document.getElementById('modal').open)stopAnim()});
-function thumb(id,sm){
+function rehabAsset(id){return ({rehab_pelvis:'beckenkippen',rehab_cat:'cat-cow',rehab_bird:'bird-dog',rehab_bird2:'bird-dog',rehab_dead:'dead-bug',rehab_dead2:'dead-bug',rehab_bridge:'glute-bridge',rehab_bridge2:'glute-bridge'})[id]||''}
+function thumb(id,sm){const asset=rehabAsset(id);if(asset)return `<div class="thumb ${sm?'sm':''}" onclick="showImg('${id}')"><img alt="${esc(ex(id)?.name||'Übung')}" src="rehab-assets/${asset}.png"></div>`;
  const e=ex(id);if(!e)return '';
  if(!FAM[e.fam])return `<div class="thumb ${sm?'sm':''}">${SKULL}</div>`;
  const k=pxKey(e,0);
  return `<div class="thumb ${sm?'sm':''}" onclick="showImg('${id}')"><img data-px="${k}" alt="${esc(e.name)}" src="${pxUrl(e,0)||BLANK}"></div>`;
 }
-function showImg(id){const e=ex(id);if(!e)return;const img=FAM[e.fam]?`<img id="animImg" data-px="${pxKey(e,1)}" alt="${esc(e.name)}" src="${pxUrl(e,1)||BLANK}">`:'';modal(`<h2>${esc(e.name)}</h2><div class="bigimg">${img}</div><p class="muted tiny">${esc(e.muscle)} · ${esc(e.equipment)}<br>Das Bild zeigt den Bewegungsablauf von der Start- zur Endposition. Die Skizzen dienen der Orientierung.</p>${dTxt(id)}<p>${btn('Schließen','closeModal()')}</p>`);startAnim(e)}
+function showImg(id){const e=ex(id);if(!e)return;const asset=rehabAsset(id);if(asset){stopAnim();modal(`<h2>${esc(e.name)}</h2><div class="bigimg"><img alt="${esc(e.name)}" src="rehab-assets/${asset}.${animationsEnabled()?'gif':'png'}"></div><p>${esc(rehabMeta(id)?.[5]||'')}</p><p class="tiny muted">Illustration zur Orientierung. Bewegung langsam und nur im verträglichen Bereich ausführen. Bei Bird Dog und Dead Bug jeweils gegenüberliegenden Arm und Bein bewegen. Die Glute Bridge ist ohne Zusatzgewicht dargestellt.</p><p>${btn('Schließen','closeModal()')}</p>`);return;}const img=FAM[e.fam]?`<img id="animImg" data-px="${pxKey(e,1)}" alt="${esc(e.name)}" src="${pxUrl(e,1)||BLANK}">`:'';modal(`<h2>${esc(e.name)}</h2><div class="bigimg">${img}</div><p class="muted tiny">${esc(e.muscle)} · ${esc(e.equipment)}<br>Das Bild zeigt den Bewegungsablauf von der Start- zur Endposition. Die Skizzen dienen der Orientierung.</p>${dTxt(id)}<p>${btn('Schließen','closeModal()')}</p>`);startAnim(e)}
 function exOptions(){const g={};db.exercises.forEach(e=>(g[e.muscle]??=[]).push(e));return Object.keys(g).map(m=>`<optgroup label="${esc(m)}">${g[m].map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</optgroup>`).join('')}
 function syncCatalog(){for(const c of catEx()){let e=db.exercises.find(x=>x.id===c.id);if(!e)db.exercises.push(c);else{e.fam??=c.fam;e.imp??=c.imp}}}
-const APP_VERSION='1.5.0-dev';
+const APP_VERSION='1.5.1-dev';
 const APP_CHANNEL='DEV';
 let db;try{db=JSON.parse(localStorage.getItem('eisenbiegerDevelopmentV1'))||seed()}catch{db=seed()}
 try{localStorage.removeItem('meinGymDemoV7')}catch{}
