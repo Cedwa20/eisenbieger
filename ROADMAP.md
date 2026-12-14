@@ -1,6 +1,6 @@
 # Eisenbieger – Roadmap
 
-Stand: 14.12.2026. Diese Datei unterscheidet vorhandene Funktionen, laufende Arbeiten und unverbindliche Vorschläge. Sie stellt keine Freigabe für neue Funktionen dar.
+Stand: 15.12.2026. Diese Datei unterscheidet vorhandene Funktionen, laufende Arbeiten und unverbindliche Vorschläge. Sie stellt keine Freigabe für neue Funktionen dar.
 
 ## Vorhandener Produktivstand
 Siehe CHANGELOG.md (zuletzt dokumentierte Version 1.6.1).
@@ -38,6 +38,15 @@ Siehe CHANGELOG.md (zuletzt dokumentierte Version 1.6.1).
 - [x] DEV veröffentlicht, Cache v30; JavaScript-Syntax und 219 SVG-Posen technisch geprüft.
 - [ ] Visuelle Prüfung sämtlicher Übungsdarstellungen, Smartphone-Test und Freigabe für Haupt-App.
 - [ ] Austausch der prozeduralen Figuren durch individuell illustrierte Assets in der Qualität der Bildvorlagen, falls erforderlich.
+
+## Version 1.8.0 – DEV, nicht produktiv freigegeben
+- [x] Freigegebene 32-Bit-Dark-Fantasy-Vorlage als Designbasis: originales illustriertes Titelmotiv, Mauerwerk, Eisenrahmen, Lederflächen, Kategorien mit Vorschaubildern und aufklappbaren Plänen.
+- [x] Alle sechs Kategorien und 18 Standardpläne einschließlich neun LWS-Plänen erhalten; Daten, Navigation und Trainingslogik unverändert.
+- [x] Freigegebene Einzelbilder und Bewegungssequenzen für Bankdrücken und Kurzhantel-Bizeps-Curls integriert; vorhandene detaillierte LWS-Assets auch für identische Kraftübungen genutzt.
+- [x] Übrige integrierte Übungen über gemeinsamen, aus der Referenzgrafik abgeleiteten Sprite-Renderer mit Körpertexturen und übungsspezifischen Bewegungsposen dargestellt.
+- [x] Syntaxprüfung, Startseiten-/Plan-/Bibliothek-Smoke-Test und technische Prüfung von 365 SVG-Posen aus 73 Bewegungsfamilien.
+- [x] DEV-Veröffentlichungsdateien und Cache v31 aktualisiert; Grafiken offline mitgeliefert.
+- [ ] Visuelle Einzelprüfung aller Bewegungsabläufe und Gerätepositionen, Android-/Offline-Test und Produktivfreigabe. Die übrigen Animationen sind keine individuell gezeichneten GIFs in der Qualität der beiden Referenzsequenzen.
 
 ## Mögliche spätere Verbesserungen (nicht beauftragt)
 - Übungsillustrationen weiter auf anatomische Konsistenz und Verständlichkeit prüfen.
