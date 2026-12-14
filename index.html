@@ -452,14 +452,16 @@ function lwsArtworkSvg(e,t){
  let base='<rect x="0" y="-35" width="160" height="160" fill="#191116"/>';
  if(f.eq==='mat')base+='<path d="M12 88L144 88L151 95L9 95Z" fill="#444030" stroke="#796d4d" stroke-width="1.5"/><path d="M16 90H140" stroke="#796d4d" stroke-width=".8"/>';
  else base+='<ellipse cx="80" cy="94" rx="66" ry="3" fill="#281b1a"/>';
- if(f.eq&&f.eq!=='mat')base+=EQ[f.eq]||'';
+ if(e.fam==='rhchair')base+='<path d="M38 43V91M38 67H65M42 70V92M65 70V92" stroke="#796d4d" stroke-width="4" fill="none"/>';else if(f.eq&&f.eq!=='mat')base+=EQ[f.eq]||'';
+ if(e.id==='rehab_singlehinge')base+='<path d="M125 34V94M117 94H139" stroke="#796d4d" stroke-width="4"/>';
  if(f.band){
   const [x,y,j=8]=f.band;
   base+='<path d="M'+x+' '+y+' L'+n[j]+' '+n[j+1]+'" stroke="#6e8e6b" stroke-width="2.2" fill="none"/>';
   if(['rhpress','rhrow','rhabd','rhext','rhpull'].includes(e.fam))base+='<path d="M'+x+' '+Math.max(4,y-42)+'V95" stroke="#796d4d" stroke-width="4"/><circle cx="'+x+'" cy="'+y+'" r="2.5" fill="#adc18e"/>';
   if(e.fam==='rhwalk')base+='<path d="M'+n[16]+' '+n[17]+' L'+n[8]+' '+n[9]+'" stroke="#6e8e6b" stroke-width="2.2"/>';
  }
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -35 160 160" width="160" height="160">'+base+lwsDetailedFig(e,n)+'</svg>';
+ const staff=e.fam==='rhhinge'?'<path d="M'+(n[2]-5)+' '+(n[3]-10)+' L'+(n[4]-5)+' '+(n[5]+10)+'" stroke="#796d4d" stroke-width="2.5" stroke-linecap="round"/>':'';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -35 160 160" width="160" height="160">'+base+lwsDetailedFig(e,n)+staff+'</svg>';
 }
 async function lwsPixelArt(e,t,big){
  const w=big?192:96,h=w,rgba=await rasterLayer(lwsArtworkSvg(e,t),w,h);
