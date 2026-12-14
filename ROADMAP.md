@@ -1,6 +1,6 @@
 # Eisenbieger – Roadmap
 
-Stand: 27.11.2026. Diese Datei unterscheidet vorhandene Funktionen, laufende Arbeiten und unverbindliche Vorschläge. Sie stellt keine Freigabe für neue Funktionen dar.
+Stand: 14.12.2026. Diese Datei unterscheidet vorhandene Funktionen, laufende Arbeiten und unverbindliche Vorschläge. Sie stellt keine Freigabe für neue Funktionen dar.
 
 ## Vorhandener Produktivstand
 Siehe CHANGELOG.md (zuletzt dokumentierte Version 1.4.0).
@@ -20,6 +20,12 @@ Siehe CHANGELOG.md (zuletzt dokumentierte Version 1.4.0).
 - [x] Nach Nutzerfreigabe in Haupt-App übernommen; beide Cache-Versionen v25 und CHANGELOG aktualisiert.
 - [x] Animationseinstellungen, Versionsanzeige und manuelle Update-Prüfung in beiden Apps implementiert.
 - [ ] Neue Einstellungen und Update-Prüfung praktisch testen; öffentliche Auslieferung bestätigen.
+
+## Version 1.6.1 – DEV, noch nicht für Haupt-App freigegeben
+- [x] Farbige, detailliertere Pixel-Figur für die zusätzlichen LWS-Übungen; vorhandene PNG/GIF-Illustrationen bleiben erhalten.
+- [x] JavaScript-Syntax und 54 generierte SVG-Posen auf ungültige Koordinaten geprüft.
+- [x] DEV-Veröffentlichungsdateien und Cache v29 aktualisiert.
+- [ ] Visuelle Prüfung der Bewegungsabläufe und Smartphone-Test; danach Produktivfreigabe.
 
 ## Mögliche spätere Verbesserungen (nicht beauftragt)
 - Übungsillustrationen weiter auf anatomische Konsistenz und Verständlichkeit prüfen.
