@@ -286,6 +286,19 @@ button{color:#ffeac4}
 .exercise-art-pending{padding:13px;border:1px solid #756148;background:#191512;color:#d4c2a8;text-align:center}
 @media(max-width:370px){.category-plate{border-width:6px;border-image-width:6px}.category-plate summary{gap:4px}.category-plate h3{font-size:14px}.category-plate.reha-group h3{font-size:14px}.category-plate .category-meta{font-size:10px}nav button{border-width:5px;border-image-width:5px;font-size:9.5px}}
 
+
+/* Keep the reference layout clean; the real plan/history controls stay available. */
+.category-plate[open] .plate-chevron{transform:none}
+.category-plate[open]>summary>.plate-chevron{transform:rotate(90deg)}
+dialog{margin:auto;max-width:min(94vw,600px);box-sizing:border-box}
+.ref-head-hit:focus-visible{outline:2px solid #ffd69a;outline-offset:-3px}
+.home-tools details{padding:0}
+.home-tools summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--bone);font-weight:bold;font-family:Georgia,serif;text-shadow:1px 1px #000}
+.home-tools summary::-webkit-details-marker{display:none}
+.home-tools summary::after{content:'▸';color:var(--accent)}
+.home-tools details[open] summary::after{content:'▾'}
+.home-tools .home-extra{padding:8px 8px 12px}
+
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jacquard+12&family=VT323&display=swap" rel="stylesheet"></head><body><header></header><main id="app"></main><nav id="nav"></nav><dialog id="modal" tabindex="-1"></dialog>
 <script src="dungeon-art.js"></script>
 <script src="reference-ui.js"></script>
@@ -739,10 +752,10 @@ async function startAnim(e){
 document.getElementById('modal').addEventListener('close',()=>{if(!document.getElementById('modal').open)stopAnim()});
 function rehabAsset(id){return ({rehab_pelvis:'beckenkippen',rehab_cat:'cat-cow',rehab_bird:'bird-dog',rehab_bird2:'bird-dog',rehab_dead:'dead-bug',rehab_dead2:'dead-bug',rehab_bridge:'glute-bridge',rehab_bridge2:'glute-bridge',bird:'bird-dog',dead:'dead-bug',gluteb:'glute-bridge'})[id]||''}
 
-function thumb(id,sm){const e=ex(id);if(!e)return '';const approved=illustratedExercise(id),asset=rehabAsset(id),src=approved||(asset?'rehab-assets/'+asset+'.png':'');return src?`<div class="thumb ${sm?'sm':''}" onclick="showImg('${id}')"><img alt="${esc(e.name)}" src="${src}"></div>`:`<button class="thumb unillustrated ${sm?'sm':''}" onclick="showImg('${id}')" aria-label="Ausführungshinweise: ${esc(e.name)}">${ICONS.library}<small>Grafik offen</small></button>`}
-function showImg(id){const e=ex(id);if(!e)return;stopAnim();const asset=rehabAsset(id),approved=illustratedExercise(id,animationsEnabled())||illustratedExercise(id),src=approved||(asset?'rehab-assets/'+asset+'.'+(animationsEnabled()?'gif':'png'):'');
+function thumb(id,sm){const e=ex(id);if(!e)return '';const approved=illustratedExercise(id),asset=rehabAsset(id),src=approved||(asset?'rehab-assets/'+asset+'.png':'')||exercisePreview(id);return src?`<div class="thumb ${sm?'sm':''}" onclick="showImg('${id}')"><img alt="${esc(e.name)}" src="${src}"></div>`:`<button class="thumb unillustrated ${sm?'sm':''}" onclick="showImg('${id}')" aria-label="Ausführungshinweise: ${esc(e.name)}">${ICONS.library}<small>Grafik offen</small></button>`}
+function showImg(id){const e=ex(id);if(!e)return;stopAnim();const asset=rehabAsset(id),approved=illustratedExercise(id,animationsEnabled())||illustratedExercise(id),preview=exercisePreview(id),src=approved||(asset?'rehab-assets/'+asset+'.'+(animationsEnabled()?'gif':'png'):'')||preview;
  const instructions=rehabMeta(id)?'<p>'+esc(rehabMeta(id)[5])+'</p>':dTxt(id);
- const visual=src?'<div class="bigimg"><img alt="'+esc(e.name)+'" src="'+src+'"></div>':'<div class="exercise-art-pending"><b>Übungsillustration noch nicht freigegeben</b><p class="tiny">Die bisherige ungenaue Grafik wurde entfernt. Beachte die Ausführungshinweise.</p></div>';
+ const visual=src?'<div class="bigimg"><img alt="'+esc(e.name)+'" src="'+src+'"></div>'+(preview&&!approved&&!asset?'<p class="tiny muted">Statische Vorschau aus der Designvorlage. Eine vollständige Bewegungsanimation fehlt noch.</p>':''):'<div class="exercise-art-pending"><b>Übungsillustration noch ausstehend</b><p class="tiny">Die bisherige ungenaue Grafik wurde entfernt. Beachte die Ausführungshinweise.</p></div>';
  modal('<h2>'+esc(e.name)+'</h2>'+visual+'<p class="muted tiny">'+esc(e.muscle)+' · '+esc(e.equipment)+'</p>'+instructions+'<p>'+btn('Schließen','closeModal()')+'</p>');
 }
 function exOptions(){const g={};db.exercises.forEach(e=>(g[e.muscle]??=[]).push(e));return Object.keys(g).map(m=>`<optgroup label="${esc(m)}">${g[m].map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</optgroup>`).join('')}
@@ -859,6 +872,8 @@ const dungeonArt=(name)=>window.EISENBIEGER_ART?.[name]||'';
 const refArt=(name)=>window.EISENBIEGER_REFERENCE?.['ref-'+name+'.webp']||'';
 function applyReferenceTheme(){for(const key of ['wall','left','right','leather','card','reha-card','navbutton','navactive']){const src=refArt(key);if(src)document.documentElement.style.setProperty('--ref-'+key,'url("'+src+'")')}}
 const exerciseArtIds=new Set(['bankdruecken','curl']);
+const exercisePreviewIds={khrow:'row',kniebeuge:'legs'};
+const exercisePreview=id=>exercisePreviewIds[id]?refArt(exercisePreviewIds[id]):'';
 function illustratedExercise(id,motion=false){return exerciseArtIds.has(id)?dungeonArt(id+(motion?'-motion':'')+'.webp'):''}
 const categoryArt=(c)=>{let i=CATS.indexOf(c);return i===0?refArt('chest'):i===1?refArt('row'):i===2?refArt('legs'):i===3?'rehab-assets/cat-cow.png':i===4?'rehab-assets/bird-dog.png':'rehab-assets/glute-bridge.png'};
 const categoryOpen=new Set();let rehaGroupOpen=false;
