@@ -3,7 +3,7 @@
 Stand: 14.12.2026. Diese Datei unterscheidet vorhandene Funktionen, laufende Arbeiten und unverbindliche Vorschläge. Sie stellt keine Freigabe für neue Funktionen dar.
 
 ## Vorhandener Produktivstand
-Siehe CHANGELOG.md (zuletzt dokumentierte Version 1.4.0).
+Siehe CHANGELOG.md (zuletzt dokumentierte Version 1.6.1).
 - Trainingspläne und Übungsbibliothek, anpassbare Reihenfolge und Satzwerte.
 - Laufendes Training mit Pausentimern, Trainingshistorie und persönlichen Rekorden.
 - Offline-PWA, lokale Datenspeicherung, JSON-Backup und Import.
@@ -21,11 +21,16 @@ Siehe CHANGELOG.md (zuletzt dokumentierte Version 1.4.0).
 - [x] Animationseinstellungen, Versionsanzeige und manuelle Update-Prüfung in beiden Apps implementiert.
 - [ ] Neue Einstellungen und Update-Prüfung praktisch testen; öffentliche Auslieferung bestätigen.
 
-## Version 1.6.1 – DEV, noch nicht für Haupt-App freigegeben
+## Version 1.6.0 – freigegeben
+- [x] Drei LWS-Phasen, neun Trainingspläne und fünf Bandwiderstände in DEV und Haupt-App integriert.
+- [x] Nutzer meldet grundsätzlich erfolgreiche Funktion.
+
+## Version 1.6.1 – freigegeben
 - [x] Farbige, detailliertere Pixel-Figur für die zusätzlichen LWS-Übungen; vorhandene PNG/GIF-Illustrationen bleiben erhalten.
 - [x] JavaScript-Syntax und 54 generierte SVG-Posen auf ungültige Koordinaten geprüft.
 - [x] DEV-Veröffentlichungsdateien und Cache v29 aktualisiert.
-- [ ] Visuelle Prüfung der Bewegungsabläufe und Smartphone-Test; danach Produktivfreigabe.
+- [x] Nach Nutzerfreigabe in Haupt-App übernommen; Produktiv-Cache v29 und Versionshistorie aktualisiert.
+- [ ] Unabhängige anatomische Sichtprüfung, Smartphone- und Offline-Test; öffentliche Auslieferung bestätigen.
 
 ## Mögliche spätere Verbesserungen (nicht beauftragt)
 - Übungsillustrationen weiter auf anatomische Konsistenz und Verständlichkeit prüfen.
