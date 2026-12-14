@@ -4,6 +4,11 @@ Alle wichtigen Änderungen an der Fitness-App werden hier dokumentiert. Die Vers
 
 Die produktive App liegt unter [Eisenbieger](https://cedwa20.github.io/eisenbieger/), die getrennte Testversion unter [Eisenbieger DEV](https://cedwa20.github.io/eisenbieger/dev/).
 
+## [1.7.0-dev] – 2026-12-14 (nur DEV)
+- Feineres Kerkerdesign mit warmen Farben, filigraneren Symbolen, Fackeln, Mauerwerk und lesbarer Typografie.
+- Programmatisch generierte farbige Übungsbilder und Animationen mit höherer Rasterauflösung; vorhandene LWS-PNG/GIF-Dateien bleiben unverändert.
+- DEV-Cache v30; technische Prüfung erfolgt, visuelle und praktische Prüfung ausstehend.
+
 ## [1.6.1] – 2026-12-14
 ### Verbessert
 - Zusätzliche LWS-Übungen mit detaillierterer farbiger Pixel-Figur, sichtbaren Bändern und Befestigungspunkten sowie einheitlichem quadratischem Bildformat.
