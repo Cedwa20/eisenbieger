@@ -48,6 +48,14 @@ Siehe CHANGELOG.md (zuletzt dokumentierte Version 1.6.1).
 - [x] DEV-Veröffentlichungsdateien und Cache v31 aktualisiert; Grafiken offline mitgeliefert.
 - [ ] Visuelle Einzelprüfung aller Bewegungsabläufe und Gerätepositionen, Android-/Offline-Test und Produktivfreigabe. Die übrigen Animationen sind keine individuell gezeichneten GIFs in der Qualität der beiden Referenzsequenzen.
 
+## Version 1.8.1 – DEV, nicht produktiv freigegeben
+- [x] Nach Nutzerfeedback die Startseite mit 24 direkt aus der freigegebenen Vorlage gewonnenen Grafikelementen statt angenäherter CSS-Zeichnungen umgesetzt: Titelmotiv, Steinwände, Rahmen, Kategorieillustrationen, Boden und Navigationssymbole.
+- [x] Drei Kraftkategorien und gemeinsamer LWS-Einstieg mit drei weiterhin eigenständigen Phasen; alle sechs Kategorien, 18 Standardpläne und bestehende Datenspeicher bleiben erhalten. Planverwaltung und Trainingsübersicht aufklappbar. Sechs Navigationsschaltflächen einschließlich Ansicht der bestehenden Timer.
+- [x] Fehlerhafte prozedurale Körpergrafiken aus der sichtbaren Übungsbibliothek entfernt. 13 von 98 Übungseinträgen verwenden die vorhandenen individuellen Illustrationen mit Animationen; zwei weitere zeigen ausdrücklich gekennzeichnete statische Vorschauen. 83 Einträge zeigen vorläufig die Ausführungshinweise ohne fehlerhafte Figuren.
+- [x] JavaScript-Syntax, sieben Ansichten und alle 98 Übungsdialoge mittels DOM-Stubs geprüft; Cache v32 und DEV-Veröffentlichungsdateien aktualisiert.
+- [ ] Individuelle, anatomisch plausible Illustrationen und Animationen für die 83 fehlenden Einträge sowie Animationen für die zwei statischen Vorschauen erstellen und visuell prüfen.
+- [ ] Tatsächliche Darstellung im Browser/auf Android, Offline-Verhalten und Freigabe prüfen.
+
 ## Mögliche spätere Verbesserungen (nicht beauftragt)
 - Übungsillustrationen weiter auf anatomische Konsistenz und Verständlichkeit prüfen.
 - Statistiken und Fortschrittsdarstellung weiterentwickeln.
