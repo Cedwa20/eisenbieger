@@ -32,6 +32,13 @@ Siehe CHANGELOG.md (zuletzt dokumentierte Version 1.6.1).
 - [x] Nach Nutzerfreigabe in Haupt-App übernommen; Produktiv-Cache v29 und Versionshistorie aktualisiert.
 - [ ] Unabhängige anatomische Sichtprüfung, Smartphone- und Offline-Test; öffentliche Auslieferung bestätigen.
 
+## Version 1.7.0 – DEV, nicht produktiv freigegeben
+- [x] Feinere Auflösung der programmatisch erzeugten Übungsbilder und Animationsframes (128/256 Pixel, quadratisch), farbige Figur für reguläre Übungen und LWS.
+- [x] Dunkle Kerkeroptik mit warmen Stein- und Eisenfarben, detaillierteren Fackeln, Mauerwerk, feineren Symbolen und lesbarer Typografie.
+- [x] DEV veröffentlicht, Cache v30; JavaScript-Syntax und 219 SVG-Posen technisch geprüft.
+- [ ] Visuelle Prüfung sämtlicher Übungsdarstellungen, Smartphone-Test und Freigabe für Haupt-App.
+- [ ] Austausch der prozeduralen Figuren durch individuell illustrierte Assets in der Qualität der Bildvorlagen, falls erforderlich.
+
 ## Mögliche spätere Verbesserungen (nicht beauftragt)
 - Übungsillustrationen weiter auf anatomische Konsistenz und Verständlichkeit prüfen.
 - Statistiken und Fortschrittsdarstellung weiterentwickeln.
