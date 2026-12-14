@@ -222,8 +222,73 @@ nav .ic{filter:drop-shadow(1px 2px 0 #130b0a)}
 @media(max-width:370px){main{padding-left:9px;padding-right:9px}.category-plate summary{gap:7px;grid-template-columns:80px minmax(0,1fr) 20px}.category-plate h3{font-size:17px}.category-plate.is-lws h3{font-size:15px}.dungeon-title{font-size:21px;padding-inline:5px}.dungeon-title::before,.dungeon-title::after{margin:0 5px}.category-meta{font-size:11px}}
 html[data-motion=off] .plate-chevron{transition:none}
 
+
+/* 1.8.1: original 32-bit reference artwork as individual live UI assets.
+   Never show the screenshot's example workout numbers or dates. */
+:root{--app-width:min(100vw,740px);--bg:#181310;--panel:#241b18;--panel2:#35251c;--text:#fff0ce;--muted:#d0bfa5;--bone:#ffedc8;--accent:#f6bf7c;--line:#503c2f;--btn:#37241d}
+body{background:#15110f var(--ref-wall) repeat;background-size:103px 131px;color:var(--text);font-family:'Trebuchet MS','Segoe UI',sans-serif}
+body:before{display:none}
+header{max-width:740px;margin:0 auto;background:#15110f}
+.brand.ref-brand{height:auto;max-height:none;overflow:visible;border:0;box-shadow:none;background:none;position:relative}
+.ref-brand .brand-art{width:100%;height:auto;max-height:none;aspect-ratio:1024/300;object-fit:contain;display:block}
+.ref-brand .txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button.ref-head-hit{position:absolute;top:3%;height:39%;width:13%;border:0;box-shadow:none;background:none!important;min-height:44px;padding:0;z-index:2}
+button.ref-head-hit.left{left:1%}button.ref-head-hit.right{right:1%}
+#app{background-image:var(--ref-left),var(--ref-right),var(--ref-wall);background-size:6.25% auto,6.25% auto,103px 131px;background-repeat:repeat-y,repeat-y,repeat;background-position:left top,right top,center top;max-width:740px}
+body[data-view="home"] #app{padding:0 0 max(112px,calc(19vw + env(safe-area-inset-bottom)));min-height:calc(100dvh - min(29.3vw,217px));box-sizing:border-box}
+body[data-view]:not([data-view="home"]) #app{padding-left:clamp(12px,4vw,27px);padding-right:clamp(12px,4vw,27px)}
+.reference-title{margin:0 auto clamp(6px,1.3vw,12px);padding:0;border:0;box-shadow:none;clip-path:none;background:none;text-align:center;width:53%}
+.reference-title img{display:block;width:100%;height:auto}
+.reference-title span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.reference-categories{margin:0 6.7%}
+.category-plate,.card,dialog{border:8px solid #9a8066;border-image:var(--ref-card) 23 fill / 8px / 0 stretch;background:#241b18 var(--ref-leather) repeat;box-shadow:0 3px 4px #000b;border-radius:0;color:var(--text)}
+/* The border image supplies only perimeter decoration; the center is blank. */
+.category-plate,.card,dialog{border-image-slice:23;border-image-width:8px}
+.card::before,.card::after{display:none}
+.category-plate{margin:0 0 clamp(6px,1.3vw,12px);padding:0;overflow:visible}
+.category-plate summary{display:grid;grid-template-columns:37% minmax(0,1fr) clamp(27px,6.4vw,47px);gap:clamp(5px,1.4vw,11px);align-items:center;padding:0 clamp(2px,0.8vw,5px) 0 0;min-height:clamp(69px,17.1vw,126px);background:none;cursor:pointer;border:none}
+.category-plate summary .category-art{border:0;box-shadow:none;display:block;width:100%;aspect-ratio:312/176;object-fit:cover;background:#211918;image-rendering:auto}
+.category-plate summary .art-wrap{align-self:stretch;display:flex;align-items:center;background:#171312;border-right:1px solid #524031}
+.category-plate h3{margin:0 0 3px;font-family:Georgia,'Times New Roman',serif;color:#ffedc6;font-weight:bold;font-size:clamp(15px,4.0vw,28px);line-height:1.13;text-shadow:1px 2px #0f0908}
+.category-plate .category-meta{color:#ffebc6;margin:3px 0;line-height:1.2;font-size:clamp(10px,2.7vw,18px);font-weight:500;gap:4px}
+.category-meta img{width:clamp(13px,3.8vw,26px);height:auto;max-height:22px;object-fit:contain;flex:none}
+.plate-chevron img{width:100%;height:auto;display:block;image-rendering:auto}
+.category-plate .plate-chevron{transition:none}
+.category-plate[open]>.category-body{border-top:1px solid #796044}
+.category-plate[open]>summary{border:0}
+.category-plate.is-lws{border-image-source:var(--ref-reha-card)}
+.category-plate.reha-group>summary{grid-template-columns:18% minmax(0,1fr) clamp(27px,6.4vw,47px);min-height:clamp(64px,14vw,104px);padding:2px 3px}
+.category-plate.reha-group>summary .art-wrap{border:0;background:none}
+.category-plate.reha-group>summary .category-art{aspect-ratio:138/125;object-fit:contain;background:none}
+.category-plate.reha-group h3{font-size:clamp(15px,3.8vw,26px)}
+.category-plate.reha-group .category-meta{font-size:clamp(11px,2.8vw,18px)}
+.category-plate.reha-group .category-body{padding:8px 3px 2px}
+.category-plate.reha-phase{margin:4px 1px 10px;border-width:5px;border-image-width:5px}
+.category-plate.reha-phase>summary{grid-template-columns:25% minmax(0,1fr) 25px;min-height:68px}
+.category-plate.reha-phase h3{font-size:clamp(14px,3.4vw,21px)}
+.category-plate .plan-row{padding:10px 0;gap:7px;line-height:1.3}
+.category-plate .category-body{padding:8px 9px 11px}
+.category-plate .plan-row button{min-height:44px}
+.home-floor{display:block;width:100%;height:auto;margin:0;aspect-ratio:1024/148;object-fit:contain}
+.home-tools{margin:10px 6.7% 0}
+.home-tools .quote{border:0;background:none;padding:8px 0}
+.home-tools .recbar{background:none;box-shadow:none;border:0;padding:7px 0}
+.home-tools .actions{margin-top:5px}
+nav{left:50%;right:auto;transform:translateX(-50%);width:100%;max-width:740px;background:#1a1412 var(--ref-leather) repeat;border:0;box-shadow:0 -4px 9px #000a;gap:0;box-sizing:border-box;padding-top:2px}
+nav button{background:#201816 var(--ref-leather) repeat;border:7px solid #8a7358;border-image:var(--ref-navbutton) 14 / 7px / 0 stretch;box-shadow:none;border-radius:0;min-height:clamp(64px,15vw,108px);max-width:none;flex:1;display:flex;align-items:center;justify-content:center;gap:1px;color:#ffedc8;font:700 clamp(10px,2.8vw,17px)/1.07 Georgia,'Times New Roman',serif;padding:2px 0;white-space:normal;text-shadow:1px 1px #000}
+nav button.active{background:linear-gradient(#821f14,#440d09);border-image-source:var(--ref-navactive);color:#fff1cf;box-shadow:none}
+nav button img{width:clamp(25px,8vw,58px);height:clamp(25px,7vw,51px);object-fit:contain;display:block;image-rendering:auto}
+nav button span{text-align:center}
+button{color:#ffeac4}
+.thumb.unillustrated{width:68px;min-height:55px;display:grid;place-content:center;background:#1c1715;border:1px solid #77634c;color:#cbb28e}
+.thumb.unillustrated .ic{margin:0 auto}
+.thumb.unillustrated small{font-size:10px;text-align:center}
+.exercise-art-pending{padding:13px;border:1px solid #756148;background:#191512;color:#d4c2a8;text-align:center}
+@media(max-width:370px){.category-plate{border-width:6px;border-image-width:6px}.category-plate summary{gap:4px}.category-plate h3{font-size:14px}.category-plate.reha-group h3{font-size:14px}.category-plate .category-meta{font-size:10px}nav button{border-width:5px;border-image-width:5px;font-size:9.5px}}
+
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jacquard+12&family=VT323&display=swap" rel="stylesheet"></head><body><header></header><main id="app"></main><nav id="nav"></nav><dialog id="modal" tabindex="-1"></dialog>
 <script src="dungeon-art.js"></script>
+<script src="reference-ui.js"></script>
 <script>
 const CATS=['Brust / Bizeps','Rücken / Trizeps','Bauch / Beine',"LWS 1 – Mobilisation & Stabilisation","LWS 2 – Stabilisation & Muskelaufbau","LWS 3 – Aufbau & Erhalt"];
 const REHAB=[
@@ -471,7 +536,7 @@ const BRICK=`<svg class="brk" aria-hidden="true"><defs><pattern id="brk" width="
 const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 const QUOTES=['Wir machen den Sport nicht, weil wir gesund werden wollen, sondern weil wir Muskeln wollen.','Schweres Gewicht, hohes Volumen – Muskelwachstum!','Es gibt keinen Grund, Übungen permanent zu ändern.','Wir machen immer noch Bodybuilding, weil wir es gerne machen.','Weil ich\u2019s kann!','Wer scheiß Arme hat, sieht scheiße aus.','Wenn du Scheiße frisst, wirst du halt scheiße aussehen.'];
 function dailyQuote(){if(!QUOTES.length)return '';const d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return '<div class="quote"><div>\u201E'+esc(QUOTES[n%QUOTES.length])+'\u201C</div><small>\u2013 Markus R\u00FChl</small></div>'}
-function brandHeader(){const art=dungeonArt('dungeon-header.webp');return `<div class="brand ${art?'art-brand':''}">${art?`<img class="brand-art" src="${art}" alt="">`:`${BRICK}<div class="glow"></div><div class="torch l">${TORCH}</div><div class="torch r">${TORCH}</div>`}<div class="txt"><h1>Eisenbieger</h1><small>Dein Trainings-Tracker</small></div></div><div class="recbar"><span>Heutige Empfehlung: <b>${esc(recommendedCategory())}</b></span><span class="pill">Bereit</span></div>${tab==='home'?dailyQuote():''}`}
+function brandHeader(){const art=refArt('header');return `<div class="brand ref-brand ${art?'art-brand':''}">${art?`<img class="brand-art" src="${art}" alt=""><button class="ref-head-hit left" aria-label="Einstellungen" onclick="go('settings')"></button><button class="ref-head-hit right" aria-label="Statistik" onclick="go('stats')"></button>`:`${BRICK}<div class="glow"></div><div class="torch l">${TORCH}</div><div class="torch r">${TORCH}</div>`}<div class="txt"><h1>Eisenbieger</h1><small>Dein Trainings-Tracker</small></div></div>`}
 /* Übungsbilder: Vektor-Skizze -> feineres Raster -> klare Pixel in Kerker-Farben. */
 // 1.5x mehr Pixel je Bildachse, bei unveränderten Anzeigegrößen.
 const PXPAL=[[230,220,195],[125,122,140],[174,178,189],[90,86,104],[53,48,66],[23,20,28]];
@@ -673,16 +738,16 @@ async function startAnim(e){
 }
 document.getElementById('modal').addEventListener('close',()=>{if(!document.getElementById('modal').open)stopAnim()});
 function rehabAsset(id){return ({rehab_pelvis:'beckenkippen',rehab_cat:'cat-cow',rehab_bird:'bird-dog',rehab_bird2:'bird-dog',rehab_dead:'dead-bug',rehab_dead2:'dead-bug',rehab_bridge:'glute-bridge',rehab_bridge2:'glute-bridge',bird:'bird-dog',dead:'dead-bug',gluteb:'glute-bridge'})[id]||''}
-function thumb(id,sm){const approved=illustratedExercise(id);if(approved)return `<div class="thumb ${sm?'sm':''}" onclick="showImg('${id}')"><img alt="${esc(ex(id)?.name||'Übung')}" src="${approved}"></div>`;const asset=rehabAsset(id);if(asset)return `<div class="thumb ${sm?'sm':''}" onclick="showImg('${id}')"><img alt="${esc(ex(id)?.name||'Übung')}" src="rehab-assets/${asset}.png"></div>`;
- const e=ex(id);if(!e)return '';
- if(!FAM[e.fam])return `<div class="thumb ${sm?'sm':''}">${SKULL}</div>`;
- const k=pxKey(e,0);
- return `<div class="thumb ${sm?'sm':''}" onclick="showImg('${id}')"><img data-px="${k}" alt="${esc(e.name)}" src="${pxUrl(e,0)||BLANK}"></div>`;
+
+function thumb(id,sm){const e=ex(id);if(!e)return '';const approved=illustratedExercise(id),asset=rehabAsset(id),src=approved||(asset?'rehab-assets/'+asset+'.png':'');return src?`<div class="thumb ${sm?'sm':''}" onclick="showImg('${id}')"><img alt="${esc(e.name)}" src="${src}"></div>`:`<button class="thumb unillustrated ${sm?'sm':''}" onclick="showImg('${id}')" aria-label="Ausführungshinweise: ${esc(e.name)}">${ICONS.library}<small>Grafik offen</small></button>`}
+function showImg(id){const e=ex(id);if(!e)return;stopAnim();const asset=rehabAsset(id),approved=illustratedExercise(id,animationsEnabled())||illustratedExercise(id),src=approved||(asset?'rehab-assets/'+asset+'.'+(animationsEnabled()?'gif':'png'):'');
+ const instructions=rehabMeta(id)?'<p>'+esc(rehabMeta(id)[5])+'</p>':dTxt(id);
+ const visual=src?'<div class="bigimg"><img alt="'+esc(e.name)+'" src="'+src+'"></div>':'<div class="exercise-art-pending"><b>Übungsillustration noch nicht freigegeben</b><p class="tiny">Die bisherige ungenaue Grafik wurde entfernt. Beachte die Ausführungshinweise.</p></div>';
+ modal('<h2>'+esc(e.name)+'</h2>'+visual+'<p class="muted tiny">'+esc(e.muscle)+' · '+esc(e.equipment)+'</p>'+instructions+'<p>'+btn('Schließen','closeModal()')+'</p>');
 }
-function showImg(id){const e=ex(id);if(!e)return;const approved=illustratedExercise(id,animationsEnabled())||illustratedExercise(id);if(approved){stopAnim();modal(`<h2>${esc(e.name)}</h2><div class="bigimg"><img alt="${esc(e.name)}" src="${approved}"></div><p class="muted tiny">${esc(e.muscle)} · ${esc(e.equipment)}</p>${dTxt(id)}<p>${btn('Schließen','closeModal()')}</p>`);return}const asset=rehabAsset(id);if(asset){stopAnim();modal(`<h2>${esc(e.name)}</h2><div class="bigimg"><img alt="${esc(e.name)}" src="rehab-assets/${asset}.${animationsEnabled()?'gif':'png'}"></div><p>${esc(rehabMeta(id)?.[5]||'')}</p>${rehabMeta(id)?'':dTxt(id)}<p class="tiny muted">Illustration zur Orientierung. Bewegung langsam und nur im verträglichen Bereich ausführen. Bei Bird Dog und Dead Bug jeweils gegenüberliegenden Arm und Bein bewegen. Die Glute Bridge ist ohne Zusatzgewicht dargestellt.</p><p>${btn('Schließen','closeModal()')}</p>`);return;}const img=FAM[e.fam]?`<img id="animImg" data-px="${pxKey(e,1)}" alt="${esc(e.name)}" src="${pxUrl(e,1)||BLANK}">`:'';modal(`<h2>${esc(e.name)}</h2><div class="bigimg">${img}</div><p class="muted tiny">${esc(e.muscle)} · ${esc(e.equipment)}<br>Die schematische Animation zeigt Start- und Endposition zur Orientierung. Beachte die Ausführungshinweise.</p>${rehabMeta(id)?`<p>${esc(rehabMeta(id)[5])}</p>`:dTxt(id)}<p>${btn('Schließen','closeModal()')}</p>`);startAnim(e)}
 function exOptions(){const g={};db.exercises.forEach(e=>(g[e.muscle]??=[]).push(e));return Object.keys(g).map(m=>`<optgroup label="${esc(m)}">${g[m].map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</optgroup>`).join('')}
 function syncCatalog(){for(const c of catEx()){let e=db.exercises.find(x=>x.id===c.id);if(!e)db.exercises.push(c);else{e.fam??=c.fam;e.imp??=c.imp}}}
-const APP_VERSION='1.8.0-dev';
+const APP_VERSION='1.8.1-dev';
 const APP_CHANNEL='DEV';
 let db;try{db=JSON.parse(localStorage.getItem('eisenbiegerDevelopmentV1'))||seed()}catch{db=seed()}
 try{localStorage.removeItem('meinGymDemoV7')}catch{}
@@ -771,7 +836,8 @@ function render(){
 document.documentElement.dataset.motion=animationsEnabled()?'on':'off';
 
 document.querySelector('header').innerHTML=db.active?trainingHeader():brandHeader();
-document.getElementById('nav').innerHTML=[['home','Start'],...(db.active?[['workout','Training']]:[]),['plans','Pläne'],['library','Übungen'],['stats','Statistik'],['settings','Mehr']].map(([id,name])=>`<button class="${tab===id?'active':''}" onclick="go('${id}')">${ICONS[id]}<span>${name}</span></button>`).join('');
+document.body.dataset.view=tab;
+document.getElementById('nav').innerHTML=[['home','Pläne','plans'],['library','Übungen','library'],['timer','Timer','timer'],['stats','Statistik','stats'],['workout','Aktuelles Training','workout'],['settings','Mehr','settings']].map(([id,name,icon])=>`<button class="${tab===id||(id==='home'&&tab==='plans')?'active':''}" onclick="go('${id}')" aria-current="${tab===id||(id==='home'&&tab==='plans')?'page':'false'}">${refIcon('nav-'+icon)||ICONS[id]||''}<span>${name}</span></button>`).join('');
 let a=document.getElementById('app');
 if(tab==='home')a.innerHTML=home();
 if(tab==='plans')a.innerHTML=plans();
@@ -779,6 +845,7 @@ if(tab==='library')a.innerHTML=library();
 if(tab==='stats')a.innerHTML=stats();
 if(tab==='settings')a.innerHTML=settings();
 if(tab==='workout')a.innerHTML=workout();
+if(tab==='timer')a.innerHTML=timerView();
 updateTimers();
 }
 function go(t){tab=t;render();scrollTo(0,0)}
@@ -787,23 +854,28 @@ function planAge(id){let h=db.history.filter(w=>w.planId===id).sort((a,b)=>new D
 function historyTable(sets){return `<div class="last-history"><div class="last-history-head"><small>Satz</small><small>Gewicht (kg)</small><small>Wdh.</small></div>${sets.map((s,i)=>`<div class="last-history-row"><span>${i+1}</span><span>${Number(s.weight).toLocaleString('de-DE')} kg</span><span>${s.reps}${s.pr?.length?' '+TRS:''}</span></div>`).join('')}</div>`}
 function showExerciseHistory(id){let a=db.history.flatMap(w=>w.exercises.filter(e=>e.id===id).map(e=>({date:w.ended,sets:e.sets.filter(s=>s.done)}))).filter(x=>x.sets.length).sort((a,b)=>new Date(b.date)-new Date(a.date)),name=ex(id)?.name||'Übung';modal(`<h2>${esc(name)}</h2>${recordsCard(id)}${a.length?a.slice(0,12).map((x,i)=>{let max=Math.max(...x.sets.map(s=>Number(s.weight)||0)),prev=a[i+1],delta=prev?max-Math.max(...prev.sets.map(s=>Number(s.weight)||0)):null;return `<div class="card"><b>${fmt(x.date)} · ${daysAgo(x.date)}</b>${historyTable(x.sets)}<small>${delta===null?'':`Max. Gewicht: ${delta>0?'+':''}${delta.toLocaleString('de-DE')} kg zur vorherigen Einheit`}</small></div>`}).join(''):'<p class="muted">Noch keine abgeschlossenen Sätze für diese Übung.</p>'}<p>${btn('Schließen','closeModal()')}</p>`)}
 
+
 const dungeonArt=(name)=>window.EISENBIEGER_ART?.[name]||'';
+const refArt=(name)=>window.EISENBIEGER_REFERENCE?.['ref-'+name+'.webp']||'';
+function applyReferenceTheme(){for(const key of ['wall','left','right','leather','card','reha-card','navbutton','navactive']){const src=refArt(key);if(src)document.documentElement.style.setProperty('--ref-'+key,'url("'+src+'")')}}
 const exerciseArtIds=new Set(['bankdruecken','curl']);
 function illustratedExercise(id,motion=false){return exerciseArtIds.has(id)?dungeonArt(id+(motion?'-motion':'')+'.webp'):''}
-const categoryArt=(c)=>{let i=CATS.indexOf(c);return i===0?illustratedExercise('bankdruecken'):i===1?dungeonArt('row-category.webp'):i===2?dungeonArt('legs-category.webp'):i===3?'rehab-assets/cat-cow.png':i===4?'rehab-assets/bird-dog.png':'rehab-assets/glute-bridge.png'};
-const categoryOpen=new Set();
-function categoryMetaIcon(kind){return kind==='calendar'?fineIcon('M4 6H20V21H4Z M4 11H20 M8 3V8 M16 3V8 M8 15H11 M14 15H17',15):fineIcon('M2 8H5V16H2Z M5 5H8V19H5Z M8 12H16 M16 5H19V19H16Z M19 8H22V16H19Z',16)}
+const categoryArt=(c)=>{let i=CATS.indexOf(c);return i===0?refArt('chest'):i===1?refArt('row'):i===2?refArt('legs'):i===3?'rehab-assets/cat-cow.png':i===4?'rehab-assets/bird-dog.png':'rehab-assets/glute-bridge.png'};
+const categoryOpen=new Set();let rehaGroupOpen=false;
+function refIcon(name,alt=''){const art=refArt(name);return art?'<img alt="'+esc(alt)+'" src="'+art+'">':''}
+function categoryMetaIcon(kind){return refIcon(kind)||fineIcon(kind==='calendar'?'M4 6H20V21H4Z M4 11H20 M8 3V8 M16 3V8':'M2 8H5V16H2Z M5 5H8V19H5Z M8 12H16 M16 5H19V19H16Z M19 8H22V16H19Z',15)}
 function categoryPlate(c,i){
  const ps=db.plans.filter(p=>p.category===c),ids=new Set(ps.map(p=>p.id)),count=new Set(ps.flatMap(p=>p.exercises)).size;
  const latest=db.history.filter(w=>ids.has(w.planId)).sort((a,b)=>new Date(b.ended)-new Date(a.ended))[0];
  const art=categoryArt(c);
- return '<details class="category-plate '+(isLws(c)?'is-lws':'')+'" '+(categoryOpen.has(c)?'open':'')+' ontoggle="rememberCategory(this,'+i+')">'+
- '<summary><span>'+(art?'<img class="category-art" alt="" src="'+art+'">':ICONS.plans)+'</span><span class="category-copy"><h3>'+esc(c)+'</h3><span class="category-meta">'+categoryMetaIcon('calendar')+esc(latest?'Letztes Training: '+daysAgo(latest.ended):'Noch nicht trainiert')+'</span><span class="category-meta">'+categoryMetaIcon('dumbbell')+ps.length+' '+(ps.length===1?'Plan':'Pläne')+' · '+count+' Übungen</span></span><span class="plate-chevron">'+fineIcon('M9 5L16 12 9 19',23)+'</span></summary>'+
+ return '<details class="category-plate '+(isLws(c)?'is-lws reha-phase':'')+'" '+(categoryOpen.has(c)?'open':'')+' ontoggle="rememberCategory(this,'+i+')">'+
+ '<summary><span class="art-wrap">'+(art?'<img class="category-art" alt="" src="'+art+'">':ICONS.plans)+'</span><span class="category-copy"><h3>'+esc(c.replace(' / ',' – '))+'</h3><span class="category-meta">'+categoryMetaIcon('calendar')+esc(latest?'Letztes Training: '+daysAgo(latest.ended):'Noch nicht trainiert')+'</span><span class="category-meta">'+categoryMetaIcon('dumbbell')+count+' Übungen · '+ps.length+' '+(ps.length===1?'Plan':'Pläne')+'</span></span><span class="plate-chevron">'+(refIcon('arrow')||fineIcon('M9 5L16 12 9 19',23))+'</span></summary>'+
  '<div class="category-body">'+(ps.map(p=>'<div class="row between plan-row"><div class="grow"><b>'+esc(p.name)+'</b><div class="muted tiny">'+p.exercises.length+' Übungen · '+esc(planAge(p.id))+'</div></div>'+btn('Starten', "start('"+p.id+"')",'primary')+'</div>').join('')||'<p class="tiny muted">Noch keine Pläne</p>')+btn('+ Plan erstellen',"newPlan('"+c+"')")+'</div></details>';
 }
 function rememberCategory(el,i){if(el.open)categoryOpen.add(CATS[i]);else categoryOpen.delete(CATS[i])}
-
-function home(){return `${db.active?`<div class="banner"><b>Training läuft</b><p>${esc(db.active.name)} · ${db.active.exercises.length} Übungen</p>${btn('Training fortsetzen',"go('workout')",'primary')}</div>`:''}${backupBanner()}<h2 class="dungeon-title">Trainingspläne</h2><p class="muted tiny">Kategorie öffnen und einen Plan starten.</p>${CATS.map(categoryPlate).join('')}<h2>Letztes Training</h2>${db.history.length?`<div class="card"><b>${esc(db.history.at(-1).name)}</b><div class="muted">${fmt(db.history.at(-1).ended)} · ${db.history.at(-1).exercises.length} Übungen</div></div>`:'<div class="card muted">Noch kein Training abgeschlossen.</div>'}`}
+function rehaGroup(){return '<details class="category-plate is-lws reha-group" '+(rehaGroupOpen?'open':'')+' ontoggle="rehaGroupOpen=this.open"><summary><span class="art-wrap"><img class="category-art" alt="" src="'+refArt('spine')+'"></span><span class="category-copy"><h3>LWS – Reha & Stabilisation</h3><span class="category-meta">Rücken stärken · Beschwerden reduzieren</span></span><span class="plate-chevron">'+(refIcon('arrow')||fineIcon('M9 5L16 12 9 19',23))+'</span></summary><div class="category-body">'+CATS.slice(3).map((c,i)=>categoryPlate(c,i+3)).join('')+'</div></details>'}
+function timerView(){return '<h2>Timer</h2><div class="card"><h3>Satzpausen und Haltezeiten</h3><p class="muted">'+(db.active?'Die laufenden Timer stehen oben in der Trainingsleiste. Sie laufen auch beim Wechsel dieser Ansicht weiter.':'Starte ein Training, um Satzpausen und Haltezeiten zu nutzen.')+'</p>'+btn(db.active?'Zum aktuellen Training':'Trainingspläne öffnen',db.active?"go('workout')":"go('home')",'primary')+'</div><div class="card"><label>Standard-Pausenzeit in Sekunden</label><input type="number" min="0" value="'+db.rest+'" onchange="db.rest=Math.max(0,+this.value);save()"></div>'}
+function home(){return (db.active?'<div class="home-tools"><div class="banner"><b>Training läuft</b><p>'+esc(db.active.name)+'</p>'+btn('Training fortsetzen',"go('workout')",'primary')+'</div></div>':'')+backupBanner()+'<h2 class="reference-title"><span>Trainingspläne</span><img src="'+refArt('title')+'" alt=""></h2><div class="reference-categories">'+CATS.slice(0,3).map(categoryPlate).join('')+rehaGroup()+'</div><img class="home-floor" src="'+refArt('floor')+'" alt=""><div class="home-tools"><div class="card"><div class="actions">'+btn('Pläne verwalten',"go('plans')")+btn('+ Neuer Plan',"newPlan()")+'</div><div class="recbar">Heutige Empfehlung: <b>'+esc(recommendedCategory())+'</b></div>'+dailyQuote()+'</div><h2>Letztes Training</h2>'+(db.history.length?'<div class="card"><b>'+esc(db.history.at(-1).name)+'</b><div class="muted">'+fmt(db.history.at(-1).ended)+' · '+db.history.at(-1).exercises.length+' Übungen</div></div>':'<div class="card muted">Noch kein Training abgeschlossen.</div>')+'</div>'}
 function plans(){return `<div class="row between"><h2>Trainingspläne</h2>${btn('+ Neu',"newPlan()",'primary')}</div>${CATS.map(c=>`<h3 style="margin:22px 0 10px">${c}</h3>${db.plans.filter(p=>p.category===c).map(p=>`<div class="card"><div class="row between"><b>${esc(p.name)}</b><span class="pill">${p.exercises.length} Übungen</span></div><p class="muted tiny">${p.exercises.map(id=>esc(ex(id)?.name||'Gelöschte Übung')).join(' · ')}</p><div class="actions">${btn('Starten',`start('${p.id}')`,'primary')}${btn('Bearbeiten',`editPlan('${p.id}')`)}${btn('Löschen',`deletePlan('${p.id}')`,'danger')}</div></div>`).join('')||'<div class="muted">Noch keine Pläne</div>'}`).join('')}`}
 function library(){return `<div class="row between"><h2>Übungsbibliothek</h2>${btn('+ Übung',"editExercise()",'primary')}</div><input placeholder="Übung, Muskel oder Gerät suchen …" value="${esc(filter)}" oninput="filter=this.value;document.getElementById('results').innerHTML=libraryResults()"><div class="filterbar">${['Alle',...Object.keys(icons)].map(m=>`<button class="${muscleFilter===m?'chosen':''}" onclick="muscleFilter='${m}';render()">${m}</button>`).join('')}</div><div id="results">${libraryResults()}</div>`}
 function libraryResults(){return db.exercises.filter(e=>(muscleFilter==='Alle'||e.muscle===muscleFilter)&&(e.name+' '+e.muscle+' '+e.equipment).toLowerCase().includes(filter.toLowerCase())).map(e=>`<div class="card row">${thumb(e.id)}<div class="grow"><b>${esc(e.name)}</b><div class="muted tiny">${esc(e.muscle)} · ${esc(e.equipment)} · ${e.step||2.5} kg/Schritt</div></div>${btn(ICONS.pen,`editExercise('${e.id}')`)}</div>`).join('')||'<div class="empty">Keine passenden Übungen</div>'}
@@ -1042,6 +1114,7 @@ try{navigator.storage?.persist?.()}catch{}
 function ROWTPL(e,i,j,s,w){return `<div class="sets" data-workout-set="${i}-${j}"><small>${j+1}</small>${isBand(e.id)?`<select aria-label="Band-Nennwiderstand" ${w.pausedAt?'disabled':''} onchange="setValue(${i},${j},\'weight\',this.value)">${BAND_LEVELS.map(v=>`<option value="${v}" ${+s.weight===v?'selected':''}>${v?v+' kg':'Ohne'}</option>`).join('')}</select>`:`<div class="stepper"><button onclick="adjust(${i},${j},'weight',-1)" ${w.pausedAt?'disabled':''}>-</button><input type="number" inputmode="decimal" min="0" aria-label="Gewicht Satz ${j+1}" value="${s.weight}" ${w.pausedAt?'disabled':''} onchange="setValue(${i},${j},'weight',this.value)"><button onclick="adjust(${i},${j},'weight',1)" ${w.pausedAt?'disabled':''}>+</button></div>`}<div class="stepper"><button onclick="adjust(${i},${j},'reps',-1)" ${w.pausedAt?'disabled':''}>-</button><input type="number" inputmode="numeric" min="0" aria-label="Wiederholungen Satz ${j+1}" value="${s.reps}" ${w.pausedAt?'disabled':''} onchange="setValue(${i},${j},'reps',this.value)"><button onclick="adjust(${i},${j},'reps',1)" ${w.pausedAt?'disabled':''}>+</button></div><button class="${s.done?'done':''}" onclick="toggleSet(${i},${j})" ${w.pausedAt?'disabled':''}>${s.done?CHK:''}</button></div>`}
 
 setInterval(()=>{if(checkInactivity())return;updateTimers();},500);
+applyReferenceTheme();
 checkInactivity();
 render();
 if(db.active)keepScreenAwake();
