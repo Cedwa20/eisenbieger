@@ -4,6 +4,23 @@ Alle wichtigen Änderungen an der Fitness-App werden hier dokumentiert. Die Vers
 
 Die produktive App liegt unter [Eisenbieger](https://cedwa20.github.io/eisenbieger/), die getrennte Testversion unter [Eisenbieger DEV](https://cedwa20.github.io/eisenbieger/dev/).
 
+## [1.6.1] – 2026-12-14
+### Verbessert
+- Zusätzliche LWS-Übungen mit detaillierterer farbiger Pixel-Figur, sichtbaren Bändern und Befestigungspunkten sowie einheitlichem quadratischem Bildformat.
+- Vorhandene LWS-PNG/GIF-Illustrationen und reguläre Krafttrainingsgrafiken unverändert.
+- 18 Übungsvarianten mit programmatisch erzeugten Bewegungsbildern; JavaScript-Syntax und 54 SVG-Posen technisch geprüft.
+- Nach Nutzerfreigabe in Haupt-App übernommen; getrennte Offline-Caches v29. Anatomische Sichtprüfung und erneuter Smartphone-Test nicht unabhängig durchgeführt.
+
+## [1.6.0] – 2026-12-14
+### Neu
+- Drei LWS-Kategorien mit je drei Trainingsplänen à sieben Übungen: Mobilisation/Stabilisation, weiterführende Stabilisation/Kräftigung, langfristiger Aufbau/Erhalt.
+- Resistance-Bänder mit 10, 15, 20, 30 und 40 kg Nennwiderstand; Auswahl je Satz, Ausführungshinweise, Haltezeiten und Satzpausen.
+- Reha-Übungen auch in allgemeinen Krafttrainingsplänen verfügbar; keine 1RM-Rekorde für diese Übungen.
+- Schmerzdokumentation und Verlauf bleiben erhalten; lokale Datenspeicher unverändert.
+
+## [1.5.x] – Vor Version 1.6.0 (rückwirkend dokumentiert)
+- LWS-Rehabilitation mit zwei Phasen, Schmerzdokumentation sowie ersten detaillierten PNG/GIF-Übungsillustrationen.
+
 ## [1.4.0] – 2026-11-27
 ### Neu
 - Retro-Animationen für Gewichts- und Wiederholungsänderungen, Satzabschluss, persönliche Rekorde und vollständige Übungen.
