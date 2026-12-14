@@ -400,7 +400,76 @@ const pxCache={},pxPending={};
 const pxKey=(e,big)=>e.id+(big?'B':'S');
 function pxUrl(e,big){const k=pxKey(e,big);if(pxCache[k])return pxCache[k];if(!pxPending[k]){pxPending[k]=1;pixelize(e,big).then(u=>{pxCache[k]=u;document.querySelectorAll('img[data-px="'+k+'"]').forEach(i=>{i.src=u})}).catch(()=>{pxPending[k]=0})}return ''}
 async function rasterLayer(svg,w,h){const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));try{const img=new Image();img.src=url;await img.decode();const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,w,h);return x.getImageData(0,0,w,h).data}finally{URL.revokeObjectURL(url)}}
+
+// LWS artwork: warm skin tones, burgundy training shirt, olive shorts and dark shoes.
+// Rasterized into square thumbnails and animation frames, independently of the classic icons.
+const LWS_PALETTE=[[25,17,22],[40,27,26],[63,39,29],[90,53,35],[120,70,43],[158,92,55],[190,119,70],[221,153,95],[241,181,119],[117,46,36],[83,32,29],[154,64,43],[49,47,37],[68,64,48],[91,84,60],[121,109,77],[36,35,32],[77,74,60],[128,118,86],[213,155,73],[110,142,107],[173,193,142]];
+function lwsDetailedFig(e,n){
+ const [hx,hy,sx,sy,px,py,ex,ey,wx,wy,kx,ky,ax,ay,k2x,k2y,a2x,a2y]=n;
+ const sh=[sx,sy],hip=[px,py],el=[ex,ey],hand=[wx,wy],kn=[kx,ky],ank=[ax,ay];
+ const add=(p,x,y)=>[p[0]+x,p[1]+y], mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ const fmt=p=>p.map(v=>Math.round(v*10)/10).join(' ');
+ const path=(p,c,w)=>'<path d="M'+p.map(fmt).join('L')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const poly=(p,c,st='#281b1a',w=1)=>'<polygon points="'+p.map(fmt).join(' ')+'" fill="'+c+'" stroke="'+st+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+ const disk=(p,r,c)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'"/>';
+ function tapered(a,b,w1,w2,c,shade){
+  let dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,ux=-dy/l,uy=dx/l;
+  let p=(q,w,k)=>add(q,ux*w*k,uy*w*k);
+  return poly([p(a,w1,1),p(b,w2,1),p(b,w2,-1),p(a,w1,-1)],c)+poly([p(a,w1,1),p(b,w2,1),p(b,w2,.1),p(a,w1,.1)],shade,'none',0);
+ }
+ function leg(k,a,far){
+  const thigh=mix(hip,k,.65), skin=far?'#9e5c37':'#dd995f',shadow=far?'#78462b':'#be7746';
+  let shoeEnd=add(a,7,0);if(e.fam==='rhside'||e.fam==='rhside2'||e.fam==='plank')shoeEnd=add(a,6,-3);
+  return tapered(hip,thigh,8,6,far?'#444030':'#5b543c','#444030')+
+   tapered(thigh,k,5.5,4.2,skin,shadow)+disk(k,4,skin)+tapered(k,a,4.5,2.7,skin,shadow)+
+   path([add(a,0,-1),shoeEnd],'#281b1a',7)+path([add(a,0,-1),shoeEnd],'#444030',4)+path([add(a,0,2),add(shoeEnd,0,2)],'#796d4d',1.5);
+ }
+ function arm(s,el,h,far){
+  const skin=far?'#9e5c37':'#dd995f',shadow=far?'#78462b':'#be7746';
+  return tapered(s,el,5.2,3.8,skin,shadow)+disk(el,3.7,skin)+tapered(el,h,3.8,2.4,skin,shadow)+disk(h,3.1,skin)+path([h,add(h,2,1)],'#f1b577',1.5);
+ }
+ let out='';
+ // The far arm/leg is only offset when hidden in a side view, not a second ghost person.
+ const farK=k2x==null?add(kn,-3,-1):[k2x,k2y],farA=a2x==null?add(ank,-4,-1):[a2x,a2y];
+ out+=leg(farK,farA,true);
+ out+=arm(add(sh,-2,0),add(el,-3,1),add(hand,-3,1),true);
+ out+=leg(kn,ank,false);
+ out+=tapered(sh,hip,10,7.8,'#752e24','#53201d');
+ out+=path([mix(sh,hip,.2),mix(sh,hip,.75)],'#9a402b',2.2);
+ out+=path([mix(sh,hip,.83),mix(sh,hip,.96)],'#53201d',3);
+ out+=path([sh, [hx,hy+5]],'#be7746',6);
+ out+=disk([hx,hy],8,'#281b1a')+disk([hx,hy+.4],6.9,'#dd995f');
+ out+=poly([[hx-7,hy-2],[hx-6,hy-7],[hx-1,hy-9],[hx+5,hy-7],[hx+7,hy-4],[hx+3,hy-3],[hx,hy-5],[hx-3,hy-2]],'#3f271d');
+ out+=path([[hx-5,hy-5],[hx-1,hy-7],[hx+3,hy-6]],'#5a3523',1.7);
+ out+=disk([hx+3,hy],.8,'#281b1a')+path([[hx+4,hy+2],[hx+6,hy+2]],'#be7746',1.2);
+ out+=arm(sh,el,hand,false);
+ return out;
+}
+function lwsArtworkSvg(e,t){
+ const f=FAM[e.fam],a=f.a.split(',').map(Number),b=f.b.split(',').map(Number);
+ if(e.id==='rehab_bandhold'||e.id==='rehab_plank'||e.id==='rehab_side'||e.id==='rehab_side2')t=1;
+ const n=a.map((v,i)=>v+(b[i]-v)*t);
+ let base='<rect x="0" y="-35" width="160" height="160" fill="#191116"/>';
+ if(f.eq==='mat')base+='<path d="M12 88L144 88L151 95L9 95Z" fill="#444030" stroke="#796d4d" stroke-width="1.5"/><path d="M16 90H140" stroke="#796d4d" stroke-width=".8"/>';
+ else base+='<ellipse cx="80" cy="94" rx="66" ry="3" fill="#281b1a"/>';
+ if(f.eq&&f.eq!=='mat')base+=EQ[f.eq]||'';
+ if(f.band){
+  const [x,y,j=8]=f.band;
+  base+='<path d="M'+x+' '+y+' L'+n[j]+' '+n[j+1]+'" stroke="#6e8e6b" stroke-width="2.2" fill="none"/>';
+  if(['rhpress','rhrow','rhabd','rhext','rhpull'].includes(e.fam))base+='<path d="M'+x+' '+Math.max(4,y-42)+'V95" stroke="#796d4d" stroke-width="4"/><circle cx="'+x+'" cy="'+y+'" r="2.5" fill="#adc18e"/>';
+  if(e.fam==='rhwalk')base+='<path d="M'+n[16]+' '+n[17]+' L'+n[8]+' '+n[9]+'" stroke="#6e8e6b" stroke-width="2.2"/>';
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -35 160 160" width="160" height="160">'+base+lwsDetailedFig(e,n)+'</svg>';
+}
+async function lwsPixelArt(e,t,big){
+ const w=big?192:96,h=w,rgba=await rasterLayer(lwsArtworkSvg(e,t),w,h);
+ const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d'),out=ctx.createImageData(w,h);
+ for(let i=0;i<rgba.length;i+=4){let best=LWS_PALETTE[0],bd=Infinity;for(const p of LWS_PALETTE){let d=(rgba[i]-p[0])**2+(rgba[i+1]-p[1])**2+(rgba[i+2]-p[2])**2;if(d<bd){bd=d;best=p}}out.data[i]=best[0];out.data[i+1]=best[1];out.data[i+2]=best[2];out.data[i+3]=255}
+ ctx.putImageData(out,0,0);return c.toDataURL('image/png');
+}
+
 async function pixelize(e,big){
+ if(rehabMeta(e.id))return lwsPixelArt(e,1,big);
  const w=big?144:72,h=big?102:51;
  const [eq,gh,ac]=await Promise.all([rasterLayer(exSvg(e,'eq'),w,h),rasterLayer(exSvg(e,'ghost'),w,h),rasterLayer(exSvg(e,'act'),w,h)]);
  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const out=x.createImageData(w,h),o=out.data;
@@ -441,6 +510,7 @@ function frameSvg(e,t,layer){
  return layer==='eq'?wrap(eq):wrap(ac);
 }
 async function pixelFrame(e,t){
+ if(rehabMeta(e.id))return lwsPixelArt(e,t,true);
  const w=144,h=102;
  const [eq,ac]=await Promise.all([rasterLayer(frameSvg(e,t,'eq'),w,h),rasterLayer(frameSvg(e,t,'act'),w,h)]);
  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const out=x.createImageData(w,h),o=out.data;
@@ -471,7 +541,7 @@ function thumb(id,sm){const asset=rehabAsset(id);if(asset)return `<div class="th
 function showImg(id){const e=ex(id);if(!e)return;const asset=rehabAsset(id);if(asset){stopAnim();modal(`<h2>${esc(e.name)}</h2><div class="bigimg"><img alt="${esc(e.name)}" src="rehab-assets/${asset}.${animationsEnabled()?'gif':'png'}"></div><p>${esc(rehabMeta(id)?.[5]||'')}</p><p class="tiny muted">Illustration zur Orientierung. Bewegung langsam und nur im verträglichen Bereich ausführen. Bei Bird Dog und Dead Bug jeweils gegenüberliegenden Arm und Bein bewegen. Die Glute Bridge ist ohne Zusatzgewicht dargestellt.</p><p>${btn('Schließen','closeModal()')}</p>`);return;}const img=FAM[e.fam]?`<img id="animImg" data-px="${pxKey(e,1)}" alt="${esc(e.name)}" src="${pxUrl(e,1)||BLANK}">`:'';modal(`<h2>${esc(e.name)}</h2><div class="bigimg">${img}</div><p class="muted tiny">${esc(e.muscle)} · ${esc(e.equipment)}<br>Das Bild zeigt den Bewegungsablauf von der Start- zur Endposition. Die Skizzen dienen der Orientierung.</p>${rehabMeta(id)?`<p>${esc(rehabMeta(id)[5])}</p>`:dTxt(id)}<p>${btn('Schließen','closeModal()')}</p>`);startAnim(e)}
 function exOptions(){const g={};db.exercises.forEach(e=>(g[e.muscle]??=[]).push(e));return Object.keys(g).map(m=>`<optgroup label="${esc(m)}">${g[m].map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</optgroup>`).join('')}
 function syncCatalog(){for(const c of catEx()){let e=db.exercises.find(x=>x.id===c.id);if(!e)db.exercises.push(c);else{e.fam??=c.fam;e.imp??=c.imp}}}
-const APP_VERSION='1.6.0-dev';
+const APP_VERSION='1.6.1-dev';
 const APP_CHANNEL='DEV';
 let db;try{db=JSON.parse(localStorage.getItem('eisenbiegerDevelopmentV1'))||seed()}catch{db=seed()}
 try{localStorage.removeItem('meinGymDemoV7')}catch{}
