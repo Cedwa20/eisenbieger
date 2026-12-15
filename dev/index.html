@@ -870,12 +870,12 @@ function rehabAsset(id){return ({rehab_pelvis:'beckenkippen',rehab_cat:'cat-cow'
 function thumb(id,sm){const e=ex(id);if(!e)return '';const approved=illustratedExercise(id),asset=rehabAsset(id),src=approved||(asset?'rehab-assets/'+asset+'.png':'')||exercisePreview(id);return src?`<div class="thumb ${sm?'sm':''}" onclick="showImg('${id}')"><img alt="${esc(e.name)}" src="${src}"></div>`:`<button class="thumb unillustrated ${sm?'sm':''}" onclick="showImg('${id}')" aria-label="Ausführungshinweise: ${esc(e.name)}">${ICONS.library}<small>Grafik offen</small></button>`}
 function showImg(id){const e=ex(id);if(!e)return;stopAnim();const asset=rehabAsset(id),approved=illustratedExercise(id,animationsEnabled())||illustratedExercise(id),preview=exercisePreview(id),src=approved||(asset?'rehab-assets/'+asset+'.'+(animationsEnabled()?'gif':'png'):'')||preview;
  const instructions=rehabMeta(id)?'<p>'+esc(rehabMeta(id)[5])+'</p>':dTxt(id);
- const visual=src?'<div class="bigimg"><img alt="'+esc(e.name)+'" src="'+src+'"></div>'+(preview&&!approved&&!asset?'<p class="tiny muted">Statische Vorschau aus der Designvorlage. Eine vollständige Bewegungsanimation fehlt noch.</p>':''):'<div class="exercise-art-pending"><b>Übungsillustration noch ausstehend</b><p class="tiny">Die bisherige ungenaue Grafik wurde entfernt. Beachte die Ausführungshinweise.</p></div>';
+ const visual=src?'<div class="bigimg"><img alt="'+esc(e.name)+'" src="'+src+'"></div>'+((individualArtIds.has(id)&&!individualMotionIds.has(id))||(preview&&!approved&&!asset)?'<p class="tiny muted">Statisches Übungsbild. Die Bewegungsanimation fehlt noch.</p>':'')+(['kpress','kfly'].includes(id)?'<p class="tiny muted">Vorläufige Darstellung mit zwei Kabelzügen; Anpassung an die vorhandene Ausstattung steht aus.</p>':''):'<div class="exercise-art-pending"><b>Übungsillustration noch ausstehend</b><p class="tiny">Die bisherige ungenaue Grafik wurde entfernt. Beachte die Ausführungshinweise.</p></div>';
  modal('<h2>'+esc(e.name)+'</h2>'+visual+'<p class="muted tiny">'+esc(e.muscle)+' · '+esc(e.equipment)+'</p>'+instructions+'<p>'+btn('Schließen','closeModal()')+'</p>');
 }
 function exOptions(){const g={};db.exercises.forEach(e=>(g[e.muscle]??=[]).push(e));return Object.keys(g).map(m=>`<optgroup label="${esc(m)}">${g[m].map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</optgroup>`).join('')}
 function syncCatalog(){for(const c of catEx()){let e=db.exercises.find(x=>x.id===c.id);if(!e)db.exercises.push(c);else{e.fam??=c.fam;e.imp??=c.imp}}}
-const APP_VERSION='1.8.4-dev';
+const APP_VERSION='1.8.5-dev';
 const APP_CHANNEL='DEV';
 let db;try{db=JSON.parse(localStorage.getItem('eisenbiegerDevelopmentV1'))||seed()}catch{db=seed()}
 try{localStorage.removeItem('meinGymDemoV7')}catch{}
@@ -987,10 +987,12 @@ const dungeonArt=(name)=>window.EISENBIEGER_ART?.[name]||'';
 const refArt=(name)=>window.EISENBIEGER_REFERENCE?.['ref-'+name+'.webp']||'';
 function applyReferenceTheme(){const bg=window.EISENBIEGER_BACKGROUND;if(bg)document.documentElement.style.setProperty('--dungeon-background','url("'+bg+'")');for(const key of ['wall','left','right','leather','card','reha-card','navbutton','navactive']){const src=refArt(key);if(src)document.documentElement.style.setProperty('--ref-'+key,'url("'+src+'")')}}
 const exerciseArtIds=new Set(['bankdruecken','curl']);
+const individualArtIds=new Set(["hammer","inc_curl","kcurl","kfly","kh_bd","khrow","kniebeuge","konz","kpress","lh_curl","lieg","sbd_kh","sbd_lh","tdruck"]);
+const individualMotionIds=new Set(["kh_bd","khrow","kniebeuge","sbd_kh","sbd_lh","tdruck"]);
 const exercisePreviewIds={khrow:'row',kniebeuge:'legs'};
 const exercisePreview=id=>exercisePreviewIds[id]?refArt(exercisePreviewIds[id]):'';
-function illustratedExercise(id,motion=false){return exerciseArtIds.has(id)?dungeonArt(id+(motion?'-motion':'')+'.webp'):''}
-const categoryArt=(c)=>{let i=CATS.indexOf(c);return i===0?refArt('chest'):i===1?refArt('row'):i===2?refArt('legs'):i===3?'rehab-assets/cat-cow.png':i===4?'rehab-assets/bird-dog.png':'rehab-assets/glute-bridge.png'};
+function illustratedExercise(id,motion=false){if(individualArtIds.has(id))return motion&&!individualMotionIds.has(id)?'':'exercise-assets/'+id+(motion?'-motion':'')+'.webp';return exerciseArtIds.has(id)?dungeonArt(id+(motion?'-motion':'')+'.webp'):''}
+const categoryArt=(c)=>{let i=CATS.indexOf(c);return i===0?illustratedExercise('bankdruecken'):i===1?illustratedExercise('khrow'):i===2?illustratedExercise('kniebeuge'):i===3?'rehab-assets/cat-cow.png':i===4?'rehab-assets/bird-dog.png':'rehab-assets/glute-bridge.png'};
 const categoryOpen=new Set();let rehaGroupOpen=false;
 function refIcon(name,alt=''){const art=refArt(name);return art?'<img alt="'+esc(alt)+'" src="'+art+'">':''}
 function categoryMetaIcon(kind){return refIcon(kind)||fineIcon(kind==='calendar'?'M4 6H20V21H4Z M4 11H20 M8 3V8 M16 3V8':'M2 8H5V16H2Z M5 5H8V19H5Z M8 12H16 M16 5H19V19H16Z M19 8H22V16H19Z',15)}
