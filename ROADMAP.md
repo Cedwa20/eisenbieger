@@ -3,7 +3,7 @@
 Stand: 15.12.2026. Diese Datei unterscheidet vorhandene Funktionen, laufende Arbeiten und unverbindliche Vorschläge. Sie stellt keine Freigabe für neue Funktionen dar.
 
 ## Vorhandener Produktivstand
-Siehe CHANGELOG.md (zuletzt dokumentierte Version 1.6.1).
+Siehe CHANGELOG.md (zuletzt freigegebene Version 1.8.3).
 - Trainingspläne und Übungsbibliothek, anpassbare Reihenfolge und Satzwerte.
 - Laufendes Training mit Pausentimern, Trainingshistorie und persönlichen Rekorden.
 - Offline-PWA, lokale Datenspeicherung, JSON-Backup und Import.
@@ -72,6 +72,11 @@ Siehe CHANGELOG.md (zuletzt dokumentierte Version 1.6.1).
 - [x] Vorhandene Gewichtsschritte, Nachkommastellen (auch 0,25 kg), Band-Auswahl, Haltezeiten und Datenspeicherung unverändert; Animationen auf das jeweilige Eingabefeld ausgerichtet.
 - [x] Syntax- und DOM-Stub-Tests für Gewichts-/Wiederholungsänderungen, Dezimalwerte, Band-Auswahl, Haltezeiten, Pause und Satzabschluss samt Timer bestanden; DEV-Cache v34.
 - [ ] Visuelle Prüfung der Feldbreiten und Touch-Bedienung auf Android; Offline-Test und Produktivfreigabe.
+
+## Version 1.8.4 – DEV, nicht produktiv freigegeben
+- [x] Zentrierte Überschriftenschilder und Leerzustand im aktuellen Training; vorhandene Texturen wiederverwendet.
+- [x] DEV-Cache v35; Syntax und gezielte Ausgabeprüfungen.
+- [ ] Visuelle Smartphone-Prüfung und Produktivfreigabe.
 
 ## Mögliche spätere Verbesserungen (nicht beauftragt)
 - Übungsillustrationen weiter auf anatomische Konsistenz und Verständlichkeit prüfen.

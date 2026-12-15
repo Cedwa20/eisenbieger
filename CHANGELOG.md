@@ -4,6 +4,11 @@ Alle wichtigen Änderungen an der Fitness-App werden hier dokumentiert. Die Vers
 
 Die produktive App liegt unter [Eisenbieger](https://cedwa20.github.io/eisenbieger/), die getrennte Testversion unter [Eisenbieger DEV](https://cedwa20.github.io/eisenbieger/dev/).
 
+## [1.8.4-dev] – 2026-12-15 (nur DEV)
+- Zentrierte Überschriftenschilder mit vorhandenen Metallrahmen und Ledertexturen für die Hauptansichten und Statistikabschnitte; Startseitenmotiv unverändert.
+- Aktuelles Training ohne laufende Einheit: zentrierter Hinweis und Schaltfläche. Bibliotheks- und Planaktionen separat mittig.
+- JavaScript-Syntax und gezielte Ausgabeprüfungen; DEV-Cache v35. Visuelle Prüfung ausstehend.
+
 ## [1.8.3-dev] – 2026-12-15 (nur DEV)
 - Größere Satzüberschriften, kompakte Zahlenfelder mit mehr Platz für Plus-/Minus-Schaltflächen und einheitliche Metallrahmen.
 - Wiederholungen, Gewicht und Haltezeit mit jeweils passender Feldbreite; Band-Auswahl und individuelle Schrittweiten bleiben erhalten. Keine neuen Werteobergrenzen oder Rundungsregeln.
