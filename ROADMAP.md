@@ -66,6 +66,13 @@ Siehe CHANGELOG.md (zuletzt dokumentierte Version 1.6.1).
 - [ ] Visuelle Browser-/Android-Prüfung (Schrift, Hintergrund, kleine Displays, Dialoge), Offline-Test und Produktivfreigabe.
 - [ ] Fehlende Übungsbilder und Animationen anschließend individuell erstellen; Medienbestand unverändert.
 
+## Version 1.8.3 – DEV, nicht produktiv freigegeben
+- [x] Größere und kontrastreichere Satzspaltenüberschriften; kompakte Zahlenfelder für Gewicht und Wiederholungen, separates breiteres Feld für Haltezeiten.
+- [x] Plus-/Minus-Schaltflächen mit klaren Symbolen, Metallrahmen und 46 Pixel Höhe; responsive Spaltenbreiten und gemeinsame Ausrichtung.
+- [x] Vorhandene Gewichtsschritte, Nachkommastellen (auch 0,25 kg), Band-Auswahl, Haltezeiten und Datenspeicherung unverändert; Animationen auf das jeweilige Eingabefeld ausgerichtet.
+- [x] Syntax- und DOM-Stub-Tests für Gewichts-/Wiederholungsänderungen, Dezimalwerte, Band-Auswahl, Haltezeiten, Pause und Satzabschluss samt Timer bestanden; DEV-Cache v34.
+- [ ] Visuelle Prüfung der Feldbreiten und Touch-Bedienung auf Android; Offline-Test und Produktivfreigabe.
+
 ## Mögliche spätere Verbesserungen (nicht beauftragt)
 - Übungsillustrationen weiter auf anatomische Konsistenz und Verständlichkeit prüfen.
 - Statistiken und Fortschrittsdarstellung weiterentwickeln.
