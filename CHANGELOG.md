@@ -4,6 +4,13 @@ Alle wichtigen Änderungen an der Fitness-App werden hier dokumentiert. Die Vers
 
 Die produktive App liegt unter [Eisenbieger](https://cedwa20.github.io/eisenbieger/), die getrennte Testversion unter [Eisenbieger DEV](https://cedwa20.github.io/eisenbieger/dev/).
 
+## [1.8.2-dev] – 2026-12-15 (nur DEV)
+- Einheitliche Serifenschrift in allen Ansichten, Eingaben und Hinweisen. Tagesempfehlung und Rühl-Zitat wieder oberhalb der Trainingskategorien.
+- Neu illustriertes feststehendes Dungeon-Hintergrundbild für die gesamte App, mit scrollenden Inhalten und Offline-Cache v33.
+- Metallgerahmte Schaltflächen im Navigationsstil, einheitliche Übungsüberschriften, getrennte Werkzeugleiste und Satzsteuerung.
+- Ein Trainingsabschlussdialog mit standardmäßig aktivierter Planübernahme, OK, Abbrechen und Verwerfen mit separater Sicherheitsbestätigung. Rekorde und Backup-Hinweise erscheinen in der Statistik statt in weiteren automatischen Dialogen.
+- Technische Tests der sieben Ansichten und Abschlussvarianten einschließlich Untätigkeitsbeendigung bestanden. Visueller Smartphone-/Offline-Test ausstehend; Trainingsdaten und Übungsmedien unverändert.
+
 ## [1.8.1-dev] – 2026-12-15 (nur DEV)
 - Originale Grafikelemente der freigegebenen Vorlage für Startseite, Steinwände, Rahmen, Kategorieillustrationen, Boden und Navigation übernommen; echte Trainingsdaten bleiben dynamisch.
 - LWS-Phasen unter gemeinsamem Einstieg gruppiert; Planverwaltung, Trainingsübersicht und bestehende Timer weiterhin erreichbar.
