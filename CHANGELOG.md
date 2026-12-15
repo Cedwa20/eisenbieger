@@ -4,6 +4,35 @@ Alle wichtigen Änderungen an der Fitness-App werden hier dokumentiert. Die Vers
 
 Die produktive App liegt unter [Eisenbieger](https://cedwa20.github.io/eisenbieger/), die getrennte Testversion unter [Eisenbieger DEV](https://cedwa20.github.io/eisenbieger/dev/).
 
+## [1.8.3] – 2026-12-15 (freigegeben)
+- Größere Satzüberschriften, kompakte Zahlenfelder mit mehr Platz für Plus-/Minus-Schaltflächen und einheitliche Metallrahmen.
+- Wiederholungen, Gewicht und Haltezeit mit jeweils passender Feldbreite; Band-Auswahl und individuelle Schrittweiten bleiben erhalten. Keine neuen Werteobergrenzen oder Rundungsregeln.
+- Technische Tests der Satzsteuerung bestanden, DEV- und Produktiv-Cache v34; Nutzerfreigabe zur Übernahme des gesamten DEV-Stands 1.7.0 bis 1.8.3. Visuelle Smartphone- und Offline-Prüfung ausstehend.
+
+## [1.8.2-dev] – 2026-12-15 (nur DEV)
+- Einheitliche Serifenschrift in allen Ansichten, Eingaben und Hinweisen. Tagesempfehlung und Rühl-Zitat wieder oberhalb der Trainingskategorien.
+- Neu illustriertes feststehendes Dungeon-Hintergrundbild für die gesamte App, mit scrollenden Inhalten und Offline-Cache v33.
+- Metallgerahmte Schaltflächen im Navigationsstil, einheitliche Übungsüberschriften, getrennte Werkzeugleiste und Satzsteuerung.
+- Ein Trainingsabschlussdialog mit standardmäßig aktivierter Planübernahme, OK, Abbrechen und Verwerfen mit separater Sicherheitsbestätigung. Rekorde und Backup-Hinweise erscheinen in der Statistik statt in weiteren automatischen Dialogen.
+- Technische Tests der sieben Ansichten und Abschlussvarianten einschließlich Untätigkeitsbeendigung bestanden. Visueller Smartphone-/Offline-Test ausstehend; Trainingsdaten und Übungsmedien unverändert.
+
+## [1.8.1-dev] – 2026-12-15 (nur DEV)
+- Originale Grafikelemente der freigegebenen Vorlage für Startseite, Steinwände, Rahmen, Kategorieillustrationen, Boden und Navigation übernommen; echte Trainingsdaten bleiben dynamisch.
+- LWS-Phasen unter gemeinsamem Einstieg gruppiert; Planverwaltung, Trainingsübersicht und bestehende Timer weiterhin erreichbar.
+- Nicht ausreichend genaue generierte Übungsfiguren aus der Anzeige entfernt. Vorhandene individuelle Medien für 13 Übungseinträge erhalten, zwei statische Vorschauen ergänzt; 83 Einträge bis zur individuellen Neugestaltung mit Textanleitung.
+- DEV-Cache v32. Syntaxprüfung und DOM-Stub-Tests aller sieben Ansichten und 98 Übungsdialoge bestanden; visueller Browser-/Smartphone-Test und vollständige Medienüberarbeitung ausstehend.
+
+## [1.8.0-dev] – 2026-12-15 (nur DEV)
+- Freigegebener detaillierter Kerker-/Dark-Fantasy-Stil mit illustriertem Titelmotiv, Steintexturen, Metallrahmen, Kategorie-Vorschaubildern und aufklappbaren Plänen.
+- Bankdrücken und Bizeps-Curls: originale Referenzbilder und animierte WebP-Sequenzen; vorhandene LWS-Bilder und GIFs erhalten.
+- Übrige Übungsbilder und Animationen nutzen einen gemeinsamen aus der Referenzfigur abgeleiteten, texturierten Sprite-Renderer. Individuelle anatomische Prüfung steht noch aus.
+- Technische Prüfung von 365 Posen, JavaScript-Syntax und grundlegenden Ansichten; DEV-Cache v31, bestehende Datenstruktur unverändert. Kein unabhängiger Smartphone-/Offline-Test.
+
+## [1.7.0-dev] – 2026-12-14 (nur DEV)
+- Feineres Kerkerdesign mit warmen Farben, filigraneren Symbolen, Fackeln, Mauerwerk und lesbarer Typografie.
+- Programmatisch generierte farbige Übungsbilder und Animationen mit höherer Rasterauflösung; vorhandene LWS-PNG/GIF-Dateien bleiben unverändert.
+- DEV-Cache v30; technische Prüfung erfolgt, visuelle und praktische Prüfung ausstehend.
+
 ## [1.6.1] – 2026-12-14
 ### Verbessert
 - Zusätzliche LWS-Übungen mit detaillierterer farbiger Pixel-Figur, sichtbaren Bändern und Befestigungspunkten sowie einheitlichem quadratischem Bildformat.
