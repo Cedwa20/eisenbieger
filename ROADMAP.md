@@ -78,6 +78,12 @@ Siehe CHANGELOG.md (zuletzt freigegebene Version 1.8.3).
 - [x] DEV-Cache v35; Syntax und gezielte Ausgabeprüfungen.
 - [ ] Visuelle Smartphone-Prüfung und Produktivfreigabe.
 
+## Version 1.8.5 – DEV, nicht produktiv freigegeben
+- [x] 14 individuelle Übungsbilder aus bereits generierten Medien integriert; sechs animiert, acht statisch.
+- [x] Kategorie-Vorschaubilder an die jeweiligen Übungen angepasst; vorläufige Kabelzugdarstellungen gekennzeichnet.
+- [x] Medieninventar EXERCISE_MEDIA.md mit 98 Standardübungen; ausstehende Medien nach Muskelgruppe und ID erfasst.
+- [ ] Smartphone-/Offline-Test, verbleibende Bilder und Animationen erstellen; Produktivfreigabe.
+
 ## Mögliche spätere Verbesserungen (nicht beauftragt)
 - Übungsillustrationen weiter auf anatomische Konsistenz und Verständlichkeit prüfen.
 - Statistiken und Fortschrittsdarstellung weiterentwickeln.
