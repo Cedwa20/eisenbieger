@@ -56,6 +56,16 @@ Siehe CHANGELOG.md (zuletzt dokumentierte Version 1.6.1).
 - [ ] Individuelle, anatomisch plausible Illustrationen und Animationen für die 83 fehlenden Einträge sowie Animationen für die zwei statischen Vorschauen erstellen und visuell prüfen.
 - [ ] Tatsächliche Darstellung im Browser/auf Android, Offline-Verhalten und Freigabe prüfen.
 
+## Version 1.8.2 – DEV, nicht produktiv freigegeben
+- [x] Einheitliche Serifenschrift wie auf der Startseite für alle Ansichten, Eingabefelder und Hinweise.
+- [x] Tagesempfehlung und Rühl-Zitat wieder oben auf der Startseite; Empfehlung während eines aktiven Trainings weiterhin ausgeblendet.
+- [x] Neu illustriertes, feststehendes Dungeon-Hintergrundbild in sämtlichen Ansichten; Inhalte scrollen davor. Hintergrund offline gespeichert; Titelmotiv und Navigationssymbole bleiben erhalten.
+- [x] Einheitliche Metallrahmen für Schaltflächen; getrennte Übungsüberschrift und vier gleich breite Werkzeugbuttons (Verlauf, Hoch, Runter, Entfernen), gleichmäßige Satzsteuerung und Bibliothekszeilen.
+- [x] Trainingsabschluss in einem Dialog mit standardmäßig aktivierter Planübernahme, OK, Abbrechen und Verwerfen mit zweiter Bestätigung. Rekorde und Sicherungshinweis nach dem Speichern in der Statistik statt in weiteren Pop-ups.
+- [x] Syntax- und DOM-Stub-Tests aller sieben Ansichten sowie Speichern mit/ohne Planübernahme, Abbrechen, Verwerfen, Rückkehr aus Verwerfungsabfrage und automatische Beendigung nach Untätigkeit. DEV-Cache v33.
+- [ ] Visuelle Browser-/Android-Prüfung (Schrift, Hintergrund, kleine Displays, Dialoge), Offline-Test und Produktivfreigabe.
+- [ ] Fehlende Übungsbilder und Animationen anschließend individuell erstellen; Medienbestand unverändert.
+
 ## Mögliche spätere Verbesserungen (nicht beauftragt)
 - Übungsillustrationen weiter auf anatomische Konsistenz und Verständlichkeit prüfen.
 - Statistiken und Fortschrittsdarstellung weiterentwickeln.
