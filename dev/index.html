@@ -367,6 +367,48 @@ body .setlabels small{font-size:11px}
 .finish-summary{margin-top:6px}
 @media(max-width:370px){.workout-exercise{padding:8px 6px}.exercise-heading{grid-template-columns:62px minmax(0,1fr);gap:8px}.exercise-heading .thumb{width:62px}.exercise-toolbar{gap:3px}.exercise-toolbar button{font-size:10px;border-width:5px;border-image-width:5px}.sets>small{font-size:14px}.library-exercise{grid-template-columns:60px minmax(0,1fr) 42px}.library-exercise .thumb{width:60px}}
 
+
+/* 1.8.3 – compact, legible set controls with larger touch surfaces. */
+body .workout-exercise .sets,body .workout-exercise .setlabels{
+ grid-template-columns:28px minmax(0,1.2fr) minmax(0,1fr) 44px;
+ column-gap:5px;max-width:470px;margin-inline:auto;
+}
+body .workout-exercise .setlabels{align-items:end;margin-top:12px;padding:0 0 7px;border-bottom:1px solid #735336}
+body .workout-exercise .setlabels small{font-size:15px;font-weight:700;line-height:1.15;color:var(--bone);white-space:nowrap;text-shadow:1px 1px #0e0907}
+body .workout-exercise .sets>small{font-size:16px;font-weight:700;color:var(--bone)}
+body .workout-exercise .stepper{
+ display:grid;grid-template-columns:minmax(0,1fr) var(--value-width,5.7ch) minmax(0,1fr);
+ gap:2px;align-items:stretch;font-size:16px;font-variant-numeric:tabular-nums lining-nums;
+}
+body .workout-exercise .stepper-reps{--value-width:2.8ch}
+body .workout-exercise .stepper-seconds{--value-width:3.8ch}
+body .workout-exercise .stepper input{
+ width:100%;min-width:0;margin:0;padding:2px 0;height:46px;
+ font-size:16px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums lining-nums;
+ background:#17110f;border:1px solid #80664c;box-shadow:inset 0 2px 4px #000b;border-radius:1px;color:#ffedc8;
+}
+body .workout-exercise .stepper button{
+ width:100%;min-width:0;max-width:none;min-height:46px;height:46px;margin:0;padding:0;
+ border-width:3px;border-image-width:3px;
+ background:#2b201a var(--ref-leather) repeat;box-shadow:0 2px 2px #0009;
+ color:#ffe0a6;touch-action:manipulation;user-select:none;
+}
+body .workout-exercise .stepper button svg{display:block;width:clamp(15px,4.7vw,21px);height:clamp(15px,4.7vw,21px);filter:drop-shadow(1px 1px 0 #000);flex:none}
+body .workout-exercise .sets>button{height:46px;min-height:46px;touch-action:manipulation}
+body .workout-exercise .sets select{height:46px;min-height:46px}
+body .workout-exercise .last-history-head small{font-size:14px;font-weight:700;color:var(--bone)}
+@media(max-width:370px){
+ body .workout-exercise .sets,body .workout-exercise .setlabels{grid-template-columns:26px minmax(0,1.2fr) minmax(0,1fr) 37px;column-gap:3px}
+ body .workout-exercise .setlabels small{font-size:14px}
+ body .workout-exercise .stepper{font-size:15px;gap:1px}
+ body .workout-exercise .stepper input{font-size:15px}
+ body .workout-exercise .stepper button{border-width:3px;border-image-width:3px}
+}
+@media(max-width:330px){
+ body .workout-exercise .sets,body .workout-exercise .setlabels{grid-template-columns:24px minmax(0,1.2fr) minmax(0,1fr) 34px;column-gap:2px}
+ body .workout-exercise .setlabels small{font-size:13px}
+}
+
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jacquard+12&family=VT323&display=swap" rel="stylesheet"></head><body><header></header><main id="app"></main><nav id="nav"></nav><dialog id="modal" tabindex="-1"></dialog>
 <script src="dungeon-art.js"></script>
 <script src="reference-ui.js"></script>
@@ -829,7 +871,7 @@ function showImg(id){const e=ex(id);if(!e)return;stopAnim();const asset=rehabAss
 }
 function exOptions(){const g={};db.exercises.forEach(e=>(g[e.muscle]??=[]).push(e));return Object.keys(g).map(m=>`<optgroup label="${esc(m)}">${g[m].map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</optgroup>`).join('')}
 function syncCatalog(){for(const c of catEx()){let e=db.exercises.find(x=>x.id===c.id);if(!e)db.exercises.push(c);else{e.fam??=c.fam;e.imp??=c.imp}}}
-const APP_VERSION='1.8.2-dev';
+const APP_VERSION='1.8.3-dev';
 const APP_CHANNEL='DEV';
 let db;try{db=JSON.parse(localStorage.getItem('eisenbiegerDevelopmentV1'))||seed()}catch{db=seed()}
 try{localStorage.removeItem('meinGymDemoV7')}catch{}
@@ -1083,7 +1125,7 @@ function workout(){let w=db.active;if(!w)return `<h2>Kein aktives Training</h2>$
 function setFeedback(i,j,k,dir){
  if(!animationsEnabled())return;
  const row=document.querySelector('[data-workout-set="'+i+'-'+j+'"]');if(!row)return;
- const target=k==='done'?row:row.querySelectorAll('.stepper input')[k==='weight'?0:1];if(!target)return;
+ const target=k==='done'?row:row.querySelector('[data-set-field="'+k+'"]');if(!target)return;
  const cls=k==='done'?'fx-set':dir>0?'fx-up':'fx-down';target.classList.remove('fx-set','fx-up','fx-down');void target.offsetWidth;target.classList.add(cls);
  const cleanup=e=>{if(e.target!==target)return;target.classList.remove(cls);target.removeEventListener('animationend',cleanup)};target.addEventListener('animationend',cleanup);
 }
@@ -1224,7 +1266,15 @@ const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigat
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{navigator.storage?.persist?.()}catch{}
 
-function ROWTPL(e,i,j,s,w){return `<div class="sets" data-workout-set="${i}-${j}"><small>${j+1}</small>${isBand(e.id)?`<select aria-label="Band-Nennwiderstand" ${w.pausedAt?'disabled':''} onchange="setValue(${i},${j},\'weight\',this.value)">${BAND_LEVELS.map(v=>`<option value="${v}" ${+s.weight===v?'selected':''}>${v?v+' kg':'Ohne'}</option>`).join('')}</select>`:`<div class="stepper"><button onclick="adjust(${i},${j},'weight',-1)" ${w.pausedAt?'disabled':''}>-</button><input type="number" inputmode="decimal" min="0" aria-label="Gewicht Satz ${j+1}" value="${s.weight}" ${w.pausedAt?'disabled':''} onchange="setValue(${i},${j},'weight',this.value)"><button onclick="adjust(${i},${j},'weight',1)" ${w.pausedAt?'disabled':''}>+</button></div>`}<div class="stepper"><button onclick="adjust(${i},${j},'reps',-1)" ${w.pausedAt?'disabled':''}>-</button><input type="number" inputmode="numeric" min="0" aria-label="Wiederholungen Satz ${j+1}" value="${s.reps}" ${w.pausedAt?'disabled':''} onchange="setValue(${i},${j},'reps',this.value)"><button onclick="adjust(${i},${j},'reps',1)" ${w.pausedAt?'disabled':''}>+</button></div><button class="${s.done?'done':''}" onclick="toggleSet(${i},${j})" ${w.pausedAt?'disabled':''}>${s.done?CHK:''}</button></div>`}
+
+function stepperIcon(dir){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12H19'+(dir>0?' M12 5V19':'')+'" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>'}
+function setStepper(e,i,j,s,w,k){
+ const weight=k==='weight',timed=!weight&&timedRehab(e.id),label=weight?'Gewicht':timed?'Haltezeit':'Wiederholungen',disabled=w.pausedAt?'disabled':'';
+ const cls=weight?'stepper-weight':timed?'stepper-seconds':'stepper-reps';
+ return `<div class="stepper ${cls}"><button type="button" aria-label="${label} verringern, Satz ${j+1}" onclick="adjust(${i},${j},'${k}',-1)" ${disabled}>${stepperIcon(-1)}</button><input data-set-field="${k}" type="number" inputmode="${weight?'decimal':'numeric'}" min="0" step="${weight?'any':'1'}" aria-label="${label} Satz ${j+1}" value="${s[k]}" ${disabled} onchange="setValue(${i},${j},'${k}',this.value)"><button type="button" aria-label="${label} erhöhen, Satz ${j+1}" onclick="adjust(${i},${j},'${k}',1)" ${disabled}>${stepperIcon(1)}</button></div>`;
+}
+function ROWTPL(e,i,j,s,w){return `<div class="sets" data-workout-set="${i}-${j}"><small>${j+1}</small>${isBand(e.id)?`<select data-set-field="weight" aria-label="Band-Nennwiderstand" ${w.pausedAt?'disabled':''} onchange="setValue(${i},${j},'weight',this.value)">${BAND_LEVELS.map(v=>`<option value="${v}" ${+s.weight===v?'selected':''}>${v?v+' kg':'Ohne'}</option>`).join('')}</select>`:setStepper(e,i,j,s,w,'weight')}${setStepper(e,i,j,s,w,'reps')}<button type="button" class="${s.done?'done':''}" aria-label="Satz ${j+1} ${s.done?'wieder öffnen':'abschließen'}" aria-pressed="${!!s.done}" onclick="toggleSet(${i},${j})" ${w.pausedAt?'disabled':''}>${s.done?CHK:''}</button></div>`}
+
 
 setInterval(()=>{if(checkInactivity())return;updateTimers();},500);
 applyReferenceTheme();
